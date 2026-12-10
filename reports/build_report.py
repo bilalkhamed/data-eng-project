@@ -161,13 +161,6 @@ def on_cover(canvas, doc):
     canvas.setFillColor(GREEN_100)
     canvas.drawString(2 * cm, h - 8.1 * cm, 'A data pipeline from the REST Countries API to analysis-ready data')
 
-    canvas.setFont('DejaVu', 10.5)
-    canvas.setFillColor(GREEN_100)
-    lines = ['Extraction  ·  Flattening  ·  Profiling  ·  Cleaning  ·  Enrichment  ·  Visualization',
-             '254 countries and territories  ·  99 columns  ·  7 analytical questions']
-    for i, line in enumerate(lines):
-        canvas.drawString(2 * cm, h - 10.6 * cm - i * 0.6 * cm, line)
-
     y = 5.6 * cm
     canvas.setFont('DejaVu-Bold', 9)
     canvas.setFillColor(GREEN_300)
