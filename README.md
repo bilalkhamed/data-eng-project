@@ -1,2 +1,44 @@
-# data-eng-project
-Data Engineering course project
+# Countries of the World: Data Engineering Project
+
+Data Engineering course project (14260). A pipeline that downloads data on 254 countries and territories from the [REST Countries API](https://restcountries.com), flattens, profiles and cleans it, enriches it with indicators from [Our World in Data](https://ourworldindata.org), and answers 7 questions with charts.
+
+The final report is **[report.pdf](report.pdf)**.
+
+## Repository structure
+
+```
+notebooks/          one notebook per pipeline step (run in the order below)
+data/raw/           raw API download, OWID snapshots, Natural Earth map shapes
+data/*.csv          output of each step (flattened, cleaned, enriched)
+reports/figures/    chart images used in the report
+reports/*.py        scripts that make the profiling charts and build report.pdf
+report.pdf          final report
+```
+
+## Pipeline
+
+| # | Notebook | Input | Output |
+|---|---|---|---|
+| 1 | `data-extraction.ipynb` | REST Countries API | `data/raw/countries.json` |
+| 2 | `flattening.ipynb` | `countries.json` | `data/flattened-data.csv` |
+| 3 | `data-profiling.ipynb` | `flattened-data.csv` | findings only |
+| 4 | `data-cleaning.ipynb` | `flattened-data.csv` | `data/cleaned-data.csv` |
+| 5 | `data-enrichment.ipynb` | `cleaned-data.csv` + OWID | `data/enriched-data.csv` |
+| 6 | `data-visualization.ipynb` | `enriched-data.csv` | `reports/figures/q*.png` |
+
+## How to run
+
+```bash
+pip install -r requirements.txt
+cp .env.example .env        # then put your REST Countries API key in .env
+jupyter notebook            # run the notebooks in notebooks/ in the order above
+```
+
+Only step 1 needs the API key. The raw data is already in `data/raw/`, so steps 2-6 run offline. The enrichment notebook uses the saved OWID snapshot unless you set `REFRESH = True`.
+
+To rebuild the report after re-running the notebooks:
+
+```bash
+python reports/make_profiling_figures.py
+python reports/build_report.py
+```
