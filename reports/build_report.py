@@ -54,10 +54,9 @@ MUTED = colors.HexColor('#5b6b62')
 RULE = colors.HexColor('#cfe0d6')
 HEADER_BG = GREEN_100
 
-COURSE = 'Data Engineering'
-TEAM = ['[Team member 1]', '[Team member 2]', '[Team member 3]']
-INSTRUCTOR = '[Instructor name]'
-DATE = 'December 2026'
+COURSE = 'Data Engineering (14260)'
+TEAM = ['Bilal Hamed', 'Omar Abdelnabi', 'Hussein Kayyali']
+INSTRUCTOR = 'Dr. Bushra Alhijawi'
 REPO = 'https://github.com/bilalkhamed/data-eng-project'
 
 base = getSampleStyleSheet()
@@ -154,7 +153,7 @@ def on_cover(canvas, doc):
 
     canvas.setFillColor(GREEN_300)
     canvas.setFont('DejaVu-Bold', 10)
-    canvas.drawString(2 * cm, h - 5 * cm, f'{COURSE.upper()}  ·  FINAL PROJECT REPORT')
+    canvas.drawString(2 * cm, h - 5 * cm, 'DATA ENGINEERING  ·  FINAL PROJECT REPORT')
     canvas.setFillColor(colors.white)
     canvas.setFont('DejaVu-Bold', 34)
     canvas.drawString(2 * cm, h - 6.7 * cm, 'Countries of the World')
@@ -178,7 +177,7 @@ def on_cover(canvas, doc):
     canvas.setFillColor(colors.white)
     for i, name in enumerate(TEAM):
         canvas.drawString(2 * cm, y - 0.65 * cm - i * 0.55 * cm, name)
-    details = [f'Course: {COURSE}', f'Instructor: {INSTRUCTOR}', f'Date: {DATE}']
+    details = [f'Course: {COURSE}', f'Instructor: {INSTRUCTOR}']
     for i, line in enumerate(details):
         canvas.drawString(10.5 * cm, y - 0.65 * cm - i * 0.55 * cm, line)
     canvas.setFont('DejaVu', 9)
