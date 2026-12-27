@@ -9,7 +9,7 @@ The final report is **[report.pdf](report.pdf)**.
 ```
 notebooks/          one notebook per pipeline step (run in the order below)
 data/raw/           raw API download, OWID snapshots, Natural Earth map shapes
-data/*.csv          output of each step (flattened, cleaned, enriched)
+data/*.csv          output of each step (flattened, cleaned, enriched, engineered)
 reports/figures/    chart images used in the report
 utilities.py        load_data(), the shared CSV loader used by every notebook and script
 reports/*.py        scripts that make the profiling charts and build report.pdf
@@ -26,6 +26,7 @@ report.pdf          final report
 | 4 | `04-data-cleaning.ipynb` | `flattened-data.csv` | `data/cleaned-data.csv` |
 | 5 | `05-data-enrichment.ipynb` | `cleaned-data.csv` + OWID | `data/enriched-data.csv` |
 | 6 | `06-data-visualization.ipynb` | `enriched-data.csv` | `reports/figures/q*.png` |
+| 7 | `07-feature-engineering.ipynb` | `enriched-data.csv` | `data/engineered-data.csv` |
 
 ## How to run
 
@@ -35,7 +36,7 @@ cp .env.example .env        # then put your REST Countries API key in .env
 jupyter notebook            # run the notebooks in notebooks/ in the order above
 ```
 
-Only step 1 needs the API key. The raw data is already in `data/raw/`, so steps 2-6 run offline. The enrichment notebook uses the saved OWID snapshot unless you set `REFRESH = True`.
+Only step 1 needs the API key. The raw data is already in `data/raw/`, so steps 2-7 run offline. The enrichment notebook uses the saved OWID snapshot unless you set `REFRESH = True`.
 
 To rebuild the report after re-running the notebooks:
 
