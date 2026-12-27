@@ -11,7 +11,6 @@
     border: 1px solid var(--line);
     border-radius: 24px;
     box-shadow: var(--shadow);
-    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .search-bar:hover {
@@ -30,7 +29,6 @@
     height: 20px;
     background: var(--text-muted);
     mask: var(--icon) center / contain no-repeat;
-    transition: background-color 0.2s;
 }
 
 .search-bar:focus-within::before {

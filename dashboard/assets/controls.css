@@ -18,7 +18,6 @@
     padding: 0;
     background: none;
     border: 0;
-    color: var(--title);
 }
 
 .control-button + .control-button {
@@ -38,7 +37,7 @@
 .control-icon {
     width: 20px;
     height: 20px;
-    background: currentcolor;
+    background: var(--title);
     mask: var(--icon) center / contain no-repeat;
 }
 

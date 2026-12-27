@@ -2,6 +2,7 @@
 :root {
     --serif: 'Crimson Text', Georgia, serif;
     --sans: 'Montserrat', system-ui, sans-serif;
+    --fade: 0.5s ease;
 }
 
 :root,
@@ -38,4 +39,31 @@ body {
     background: var(--sea);
     color: var(--text);
     font-family: var(--sans);
+}
+
+/* Cards change color gradually when the theme changes */
+.header-title,
+.search-bar,
+.search-bar::before,
+.search-input.form-control,
+.search-status,
+.toggle-face,
+.map-controls,
+.control-button,
+.control-icon {
+    transition: background-color var(--fade), border-color var(--fade), color var(--fade), box-shadow 0.2s;
+}
+
+/* Picture of the old map, see theme.js */
+.map-cover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    transition: opacity var(--fade);
+}
+
+.map-cover.fade-out {
+    opacity: 0;
 }
