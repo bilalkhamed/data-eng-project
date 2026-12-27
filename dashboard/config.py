@@ -13,8 +13,8 @@ FONTS_URL = (
 )
 
 # Colors Plotly draws inside the map. Page colors, including the sea, are in
-# assets/theme.css. The greens are the ones used in report.pdf.
+# assets/theme.css. The latitude and longitude lines are in assets/map-style.json.
 MAP_COLORS = {
-    'light': {'land': '#c3cac6', 'highlight': '#2e8b57', 'border': '#ffffff'},
-    'dark': {'land': '#4d5a53', 'highlight': '#7fbf95', 'border': '#12201a'},
+    'light': {'land': '#c6c2b8', 'highlight': '#1b5e3f', 'border': '#faf5e9'},
+    'dark': {'land': '#56635c', 'highlight': '#7fbf95', 'border': '#0e241b'},
 }

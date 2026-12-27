@@ -1,34 +1,55 @@
-/* Page structure and header */
+/* The map fills the window and everything else floats over it */
 .page {
-    display: flex;
-    flex-direction: column;
+    position: relative;
     height: 100dvh;
-    min-height: 480px;
+    overflow: hidden;
 }
 
 .header {
-    display: flex;
+    position: absolute;
+    inset: 1rem 1rem auto;
+    display: grid;
+    grid-template-columns: auto minmax(0, 440px) 1fr;
     align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.6rem 1.5rem;
-    background: var(--header);
-    color: #ffffff;
+    gap: 0.75rem;
+    pointer-events: none; /* the map stays usable between the cards */
 }
 
+.header > * {
+    pointer-events: auto;
+}
+
+/* Title card with a thin gold inner frame, like the title on a printed map */
 .header-title {
+    height: 48px;
     margin: 0;
+    padding: 0 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    outline: 1px solid var(--gold);
+    outline-offset: -5px;
+    box-shadow: var(--shadow);
+    color: var(--title);
     font-family: var(--serif);
-    font-size: clamp(1.4rem, 5vw, 1.75rem);
+    font-size: 1.5rem;
     font-weight: 600;
-    line-height: 1.2;
+    line-height: 46px;
+    white-space: nowrap;
 }
 
-.page-body {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 1rem;
-    min-height: 0;
-    padding: 1rem 1.5rem 1.5rem;
+@media (max-width: 800px) {
+    .header {
+        grid-template-columns: 1fr auto;
+    }
+
+    .header-title {
+        justify-self: start;
+        font-size: 1.3rem;
+    }
+
+    .header .search-bar {
+        grid-row: 2;
+        grid-column: 1 / -1;
+    }
 }

@@ -51,8 +51,9 @@ def build_map(theme='light'):
         [areas, dot_outline, dots],
         go.Layout(
             map=dict(
-                # Blank style: the sea is the page color behind the map. It is a file
-                # because Plotly fails to update the map when the style is a dict.
+                # Latitude and longitude lines only: the sea is the page color behind
+                # the map. It is a file, not a dict, because Plotly reloads dict
+                # styles on every update.
                 style='/assets/map-style.json',
                 center=dict(lat=25, lon=0),
                 zoom=0,  # the bounds below raise this until the world fills the box

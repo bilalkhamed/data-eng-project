@@ -1,11 +1,8 @@
 /* Map and the country card that follows the mouse */
 .world-map {
-    flex: 1;
-    min-height: 0;
-    overflow: hidden;
+    position: absolute;
+    inset: 0;
     background: var(--sea);
-    border: 1px solid var(--line);
-    border-radius: 12px;
 }
 
 .country-tooltip {

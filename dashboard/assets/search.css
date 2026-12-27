@@ -5,7 +5,6 @@
     align-items: center;
     gap: 0.75rem;
     width: 100%;
-    max-width: 520px;
     height: 48px;
     padding: 0 0.6rem 0 1.1rem;
     background: var(--surface);
@@ -16,12 +15,12 @@
 }
 
 .search-bar:hover {
-    border-color: var(--accent);
+    border-color: var(--gold);
 }
 
 .search-bar:focus-within {
-    border-color: var(--accent);
-    box-shadow: var(--shadow), 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+    border-color: var(--gold);
+    box-shadow: var(--shadow), 0 0 0 3px color-mix(in srgb, var(--gold) 30%, transparent);
 }
 
 .search-bar::before {

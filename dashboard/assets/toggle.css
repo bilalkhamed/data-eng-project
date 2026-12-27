@@ -1,7 +1,7 @@
 /* Sun and moon toggle. The checkbox is invisible and covers the whole track. */
 .theme-toggle {
     position: relative;
-    flex: none;
+    justify-self: end;
     width: 60px;
     height: 32px;
     min-height: 0;
@@ -33,12 +33,12 @@
     overflow: hidden;
     background: #8fcbe8;
     border-radius: 16px;
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 35%);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 35%), var(--shadow);
     transition: background-color 0.5s;
 }
 
 .form-check-input:focus-visible + .form-check-label .toggle-track {
-    outline: 2px solid #ffffff;
+    outline: 2px solid var(--gold);
     outline-offset: 2px;
 }
 

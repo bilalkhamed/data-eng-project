@@ -20,8 +20,9 @@ def _names_with_shapes():
 
 COUNTRIES = _load_countries()
 
-# Countries with a shape are drawn as areas. The rest, mostly small islands and
-# microstates, are drawn as dots at their coordinates.
+# Countries with a shape are drawn as areas. Those without one, and those too
+# small to see on a world map, also get a dot at their coordinates.
+DOT_MAX_AREA_KM = 5000
 _has_shape = COUNTRIES['common_name'].isin(_names_with_shapes())
 AREAS = COUNTRIES[_has_shape]
-DOTS = COUNTRIES[~_has_shape]
+DOTS = COUNTRIES[~_has_shape | (COUNTRIES['area_km'] < DOT_MAX_AREA_KM)]

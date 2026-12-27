@@ -6,20 +6,11 @@
     const EMPTY = { type: 'FeatureCollection', features: [] };
     let hoveredName = null;
 
-    const shapes = fetch('/assets/countries.geojson')
-        .then((response) => response.json())
-        .then((geojson) => new Map(geojson.features.map((shape) => [shape.id, shape])));
-
-    function getMap() {
-        const plot = document.querySelector('#world-map .js-plotly-plot');
-        return plot?._fullLayout?.map?._subplot?.map;
-    }
-
     function addLayers(map) {
         map.addSource(SOURCE, { type: 'geojson', data: EMPTY });
         const area = ['==', ['geometry-type'], 'Polygon'];
         const dot = ['==', ['geometry-type'], 'Point'];
-        map.addLayer({ id: 'hover-fill', type: 'fill', source: SOURCE, filter: area, paint: { 'fill-opacity': 0.35 } });
+        map.addLayer({ id: 'hover-fill', type: 'fill', source: SOURCE, filter: area, paint: { 'fill-opacity': 0.3 } });
         map.addLayer({ id: 'hover-line', type: 'line', source: SOURCE, filter: area, paint: { 'line-width': 2 }, layout: { 'line-join': 'round' } });
         map.addLayer({ id: 'hover-dot', type: 'circle', source: SOURCE, filter: dot, paint: { 'circle-radius': 7, 'circle-opacity': 0.35, 'circle-stroke-width': 2 } });
     }
@@ -49,14 +40,17 @@
             const point = hoverData?.points[0];
             const name = point?.customdata?.[0] ?? null;
             hoveredName = name;
-            const shape = (await shapes).get(name);
-            const map = getMap();
+            const shape = (await window.worldMap.shapes).get(name);
+            const map = window.worldMap.get();
             if (!map || hoveredName !== name) return; // the mouse has already moved on
             if (!map.getSource(SOURCE)) addLayers(map);
             raiseLayers(map);
             applyThemeColors(map);
-            const dot = { type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [point?.lon, point?.lat] } };
-            map.getSource(SOURCE).setData(name === null ? EMPTY : shape ?? dot);
+            const features = shape ? [shape] : [];
+            if (point?.lon !== undefined) { // the mouse is on a dot
+                features.push({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [point.lon, point.lat] } });
+            }
+            map.getSource(SOURCE).setData({ type: 'FeatureCollection', features });
         },
     };
 })();

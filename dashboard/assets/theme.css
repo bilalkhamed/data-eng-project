@@ -1,4 +1,4 @@
-/* Colors and fonts for the whole page. The greens are the ones used in report.pdf. */
+/* Atlas theme: cream paper, deep green and a touch of gold. */
 :root {
     --serif: 'Crimson Text', Georgia, serif;
     --sans: 'Montserrat', system-ui, sans-serif;
@@ -6,37 +6,36 @@
 
 :root,
 [data-bs-theme='light'] {
-    --page: #eef6f1;
-    --surface: #ffffff;
-    --sea: #e3f0e8;
-    --line: #cfe0d6;
+    --sea: #f3ead6;
+    --surface: #fffaf0;
+    --line: #dccfae;
     --text: #1f2a24;
-    --text-muted: #5b6b62;
-    --header: #0b3d2e;
-    --accent: #2e8b57;
-    --shadow: 0 4px 16px rgb(11 61 46 / 12%);
+    --text-muted: #625c4c;
+    --title: #0b3d2e;
+    --accent: #1b5e3f;
+    --gold: #b8892b;
+    --shadow: 0 4px 18px rgb(74 56 14 / 18%);
     /* Country under the mouse, read by hover_highlight.js */
-    --hover-fill: #1b5e3f;
-    --hover-outline: #0b3d2e;
+    --hover-fill: #d9a93f;
+    --hover-outline: #8a6414;
 }
 
 [data-bs-theme='dark'] {
-    --page: #0c1511;
-    --surface: #16251e;
-    --sea: #12201a;
-    --line: #2b4337;
-    --text: #e6f0ea;
-    --text-muted: #a3b5ab;
-    --header: #0b3d2e;
+    --sea: #0e241b;
+    --surface: #143127;
+    --line: #2f5143;
+    --text: #f1ead8;
+    --text-muted: #b5bfae;
+    --title: #f1ead8;
     --accent: #7fbf95;
-    --shadow: 0 4px 16px rgb(0 0 0 / 40%);
-    --hover-fill: #d7ecdf;
-    --hover-outline: #eef6f1;
+    --gold: #d9b45b;
+    --shadow: 0 4px 18px rgb(0 0 0 / 40%);
+    --hover-fill: #d9b45b;
+    --hover-outline: #f0cf7a;
 }
 
 body {
-    background: var(--page);
+    background: var(--sea);
     color: var(--text);
     font-family: var(--sans);
-    transition: background-color 0.3s;
 }
