@@ -11,6 +11,7 @@ notebooks/          one notebook per pipeline step (run in the order below)
 data/raw/           raw API download, OWID snapshots, Natural Earth map shapes
 data/*.csv          output of each step (flattened, cleaned, enriched)
 reports/figures/    chart images used in the report
+utilities.py        load_data(), the shared CSV loader used by every notebook and script
 reports/*.py        scripts that make the profiling charts and build report.pdf
 report.pdf          final report
 ```
