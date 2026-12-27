@@ -10,3 +10,7 @@ jupyter
 
 # report (reports/build_report.py)
 reportlab>=4.0
+
+# dashboard (dashboard/)
+dash>=3.0
+dash-bootstrap-components>=2.0

@@ -11,6 +11,7 @@ notebooks/          one notebook per pipeline step (run in the order below)
 data/raw/           raw API download, OWID snapshots, Natural Earth map shapes
 data/*.csv          output of each step (flattened, cleaned, enriched, engineered)
 reports/figures/    chart images used in the report
+dashboard/          interactive dashboard (Dash + Plotly)
 utilities.py        load_data(), the shared CSV loader used by every notebook and script
 reports/*.py        scripts that make the profiling charts and build report.pdf
 report.pdf          final report
@@ -37,6 +38,12 @@ jupyter notebook            # run the notebooks in notebooks/ in the order above
 ```
 
 Only step 1 needs the API key. The raw data is already in `data/raw/`, so steps 2-7 run offline. The enrichment notebook uses the saved OWID snapshot unless you set `REFRESH = True`.
+
+To start the dashboard, run this from the repository root and open http://127.0.0.1:8050:
+
+```bash
+python -m dashboard.app
+```
 
 To rebuild the report after re-running the notebooks:
 
