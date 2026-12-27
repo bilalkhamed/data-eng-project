@@ -19,12 +19,12 @@ report.pdf          final report
 
 | # | Notebook | Input | Output |
 |---|---|---|---|
-| 1 | `data-extraction.ipynb` | REST Countries API | `data/raw/countries.json` |
-| 2 | `flattening.ipynb` | `countries.json` | `data/flattened-data.csv` |
-| 3 | `data-profiling.ipynb` | `flattened-data.csv` | findings only |
-| 4 | `data-cleaning.ipynb` | `flattened-data.csv` | `data/cleaned-data.csv` |
-| 5 | `data-enrichment.ipynb` | `cleaned-data.csv` + OWID | `data/enriched-data.csv` |
-| 6 | `data-visualization.ipynb` | `enriched-data.csv` | `reports/figures/q*.png` |
+| 1 | `01-data-extraction.ipynb` | REST Countries API | `data/raw/countries.json` |
+| 2 | `02-data-flattening.ipynb` | `countries.json` | `data/flattened-data.csv` |
+| 3 | `03-data-profiling.ipynb` | `flattened-data.csv` | findings only |
+| 4 | `04-data-cleaning.ipynb` | `flattened-data.csv` | `data/cleaned-data.csv` |
+| 5 | `05-data-enrichment.ipynb` | `cleaned-data.csv` + OWID | `data/enriched-data.csv` |
+| 6 | `06-data-visualization.ipynb` | `enriched-data.csv` | `reports/figures/q*.png` |
 
 ## How to run
 
