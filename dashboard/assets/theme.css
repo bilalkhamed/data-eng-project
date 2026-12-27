@@ -1,0 +1,42 @@
+/* Colors and fonts for the whole page. The greens are the ones used in report.pdf. */
+:root {
+    --serif: 'Crimson Text', Georgia, serif;
+    --sans: 'Montserrat', system-ui, sans-serif;
+}
+
+:root,
+[data-bs-theme='light'] {
+    --page: #eef6f1;
+    --surface: #ffffff;
+    --sea: #e3f0e8;
+    --line: #cfe0d6;
+    --text: #1f2a24;
+    --text-muted: #5b6b62;
+    --header: #0b3d2e;
+    --accent: #2e8b57;
+    --shadow: 0 4px 16px rgb(11 61 46 / 12%);
+    /* Country under the mouse, read by hover_highlight.js */
+    --hover-fill: #1b5e3f;
+    --hover-outline: #0b3d2e;
+}
+
+[data-bs-theme='dark'] {
+    --page: #0c1511;
+    --surface: #16251e;
+    --sea: #12201a;
+    --line: #2b4337;
+    --text: #e6f0ea;
+    --text-muted: #a3b5ab;
+    --header: #0b3d2e;
+    --accent: #7fbf95;
+    --shadow: 0 4px 16px rgb(0 0 0 / 40%);
+    --hover-fill: #d7ecdf;
+    --hover-outline: #eef6f1;
+}
+
+body {
+    background: var(--page);
+    color: var(--text);
+    font-family: var(--sans);
+    transition: background-color 0.3s;
+}
