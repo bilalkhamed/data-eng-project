@@ -10,10 +10,10 @@ All numbers in the text are taken from the notebook outputs. The coverage
 and year tables are recomputed from data/enriched-data.csv, so they stay in
 sync with the data.
 """
+import sys
 from pathlib import Path
 
 import matplotlib
-import pandas as pd
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.pagesizes import A4
@@ -28,6 +28,9 @@ from reportlab.platypus.frames import Frame
 from reportlab.platypus.tableofcontents import TableOfContents
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.append(str(ROOT))  # utilities.py is in the repo root
+from utilities import load_data  # noqa: E402
+
 FIG_DIR = ROOT / 'reports' / 'figures'
 OUT = ROOT / 'report.pdf'
 
@@ -194,8 +197,7 @@ class ReportDoc(SimpleDocTemplate):
 
 
 # ---------------------------------------------------------------- data for the tables
-df = pd.read_csv(ROOT / 'data' / 'enriched-data.csv', keep_default_na=False, na_values=[''],
-                 dtype={'alpha_2': 'string', 'alpha_3': 'string', 'ccn3': 'string'}, index_col=0)
+df = load_data(ROOT / 'data' / 'enriched-data.csv')
 INDICATORS = ['gdp_ppp', 'gdp_per_capita_ppp', 'life_expectancy', 'internet_users_pct',
               'urban_population_pct', 'hdi', 'happiness_score']
 n_sov = int(df['sovereign'].sum())
@@ -270,8 +272,7 @@ story += [
 ]
 
 # ---------------------------------------------------------------- 3. profiling
-flat = pd.read_csv(ROOT / 'data' / 'flattened-data.csv', keep_default_na=False, na_values=[''],
-                   dtype={'alpha_2': 'string', 'alpha_3': 'string', 'ccn3': 'string'}, index_col=0)
+flat = load_data(ROOT / 'data' / 'flattened-data.csv')
 n_rows, n_cols = flat.shape
 dtype_counts = flat.dtypes.astype(str).replace({'str': 'object (text / lists)', 'object': 'object (text / lists)',
                                                 'string': 'string (ISO codes)'}).value_counts()

@@ -7,13 +7,16 @@ Run from the repo root:
 Reads data/flattened-data.csv (the same file 03-data-profiling.ipynb profiles)
 and saves PNGs to reports/figures/profiling-*.png.
 """
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
-import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.append(str(ROOT))  # utilities.py is in the repo root
+from utilities import load_data  # noqa: E402
+
 FIG_DIR = ROOT / 'reports' / 'figures'
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -33,8 +36,7 @@ plt.rcParams.update({
     'xtick.color': TEXT, 'ytick.color': TEXT, 'legend.frameon': False,
 })
 
-df = pd.read_csv(ROOT / 'data' / 'flattened-data.csv', keep_default_na=False, na_values=[''],
-                 dtype={'alpha_2': 'string', 'alpha_3': 'string', 'ccn3': 'string'}, index_col=0)
+df = load_data(ROOT / 'data' / 'flattened-data.csv')
 
 
 def save(fig, name):
