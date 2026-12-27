@@ -1,6 +1,6 @@
 """Build the final project report (report.pdf at the repo root).
 
-Run from the repo root after running notebooks/data-visualization.ipynb,
+Run from the repo root after running notebooks/06-data-visualization.ipynb,
 which saves the chart images to reports/figures/:
 
     pip install reportlab matplotlib
@@ -249,18 +249,18 @@ story += [
       f'{code("data/")} and writes the next one, so the whole pipeline can be re-run in order.'),
     table([
         ['Step', 'Notebook', 'Input', 'Output', 'What it does'],
-        ['1. Extraction', 'data-extraction.ipynb', 'REST Countries API', 'raw/countries.json',
+        ['1. Extraction', '01-data-extraction.ipynb', 'REST Countries API', 'raw/countries.json',
          'Downloads all 254 records in 3 paginated requests.'],
-        ['2. Flattening', 'flattening.ipynb', 'raw/countries.json', 'flattened-data.csv',
+        ['2. Flattening', '02-data-flattening.ipynb', 'raw/countries.json', 'flattened-data.csv',
          'Turns 34 nested fields into 85 flat columns (names, codes, capitals, currencies, languages, '
          'memberships, flags, ...). Empty lists and dicts become missing values.'],
-        ['3. Profiling', 'data-profiling.ipynb', 'flattened-data.csv', 'findings only',
+        ['3. Profiling', '03-data-profiling.ipynb', 'flattened-data.csv', 'findings only',
          'Checks types, duplicates, missing values, ranges, referential integrity and distributions.'],
-        ['4. Cleaning', 'data-cleaning.ipynb', 'flattened-data.csv', 'cleaned-data.csv',
+        ['4. Cleaning', '04-data-cleaning.ipynb', 'flattened-data.csv', 'cleaned-data.csv',
          'Applies the one fix found in profiling and re-checks the rest as assertions.'],
-        ['5. Enrichment', 'data-enrichment.ipynb', 'cleaned-data.csv + OWID', 'enriched-data.csv',
+        ['5. Enrichment', '05-data-enrichment.ipynb', 'cleaned-data.csv + OWID', 'enriched-data.csv',
          'Adds 7 indicators (each with its year), giving 99 columns.'],
-        ['6. Visualization', 'data-visualization.ipynb', 'enriched-data.csv', 'reports/figures/*.png',
+        ['6. Visualization', '06-data-visualization.ipynb', 'enriched-data.csv', 'reports/figures/*.png',
          'Answers 7 questions with charts and supporting statistics.'],
     ], [0.12, 0.25, 0.17, 0.19, 0.27]),
     Spacer(1, 4),
@@ -311,7 +311,7 @@ subregion_text = ', '.join(f'{k} {v}' for k, v in subregions.items())
 story += [
     PageBreak(),
     p('3. Data profiling findings', 'h1'),
-    p(f'Profiling ({code("data-profiling.ipynb")}) examined every column of the flattened file before any '
+    p(f'Profiling ({code("03-data-profiling.ipynb")}) examined every column of the flattened file before any '
       f'change was made. The file has <b>{n_rows} rows and {n_cols} columns</b>; one row is one country or '
       'territory. The goal was to find out whether the data needs cleaning, and to understand its structure '
       'well enough to analyse it correctly later.'),
@@ -484,7 +484,7 @@ for col in INDICATORS:
 
 story += [
     p('5. Data enrichment: sources and coverage', 'h1'),
-    p(f'{code("data-enrichment.ipynb")} adds <b>7 indicators</b> from Our World in Data. OWID was chosen over '
+    p(f'{code("05-data-enrichment.ipynb")} adds <b>7 indicators</b> from Our World in Data. OWID was chosen over '
       'calling the World Bank, UNDP and World Happiness Report separately because it is one free source with '
       'one format, every file is keyed by ISO alpha-3 codes (the happiness report itself only uses country '
       'names), and it uses UN population estimates that cover more territories than the World Bank series. '
@@ -515,7 +515,7 @@ story += [
 
 # ---------------------------------------------------------------- 6. findings
 story += [PageBreak(), p('6. Analytical findings', 'h1'),
-          p(f'All charts come from {code("data-visualization.ipynb")}. Each region keeps the same color and marker '
+          p(f'All charts come from {code("06-data-visualization.ipynb")}. Each region keeps the same color and marker '
             'shape in every chart. In bubble charts the bubble area is proportional to population on one fixed '
             'scale. Correlations are Pearson r on the log scale shown, with Spearman ρ as a check that does not '
             'depend on extreme values.')]

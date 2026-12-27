@@ -4,7 +4,7 @@ Run from the repo root:
 
     python reports/make_profiling_figures.py
 
-Reads data/flattened-data.csv (the same file data-profiling.ipynb profiles)
+Reads data/flattened-data.csv (the same file 03-data-profiling.ipynb profiles)
 and saves PNGs to reports/figures/profiling-*.png.
 """
 from pathlib import Path
