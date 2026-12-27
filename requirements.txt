@@ -13,4 +13,5 @@ reportlab>=4.0
 
 # dashboard (dashboard/)
 dash>=3.0
+plotly>=5.24  # first version with the map type we use
 dash-bootstrap-components>=2.0
