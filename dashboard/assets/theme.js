@@ -57,6 +57,7 @@
                 cover.classList.add('fade-out');
             }
             root.setAttribute('data-bs-theme', theme);
+            window.mapMarks.redraw();
         },
     };
 })();

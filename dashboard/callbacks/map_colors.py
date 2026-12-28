@@ -1,8 +1,7 @@
 """Recolors the map when the user types in the search box or changes the theme."""
-from dash import Input, Output
+from dash import Input, Output, ctx, no_update
 
 from ..components.world_map import recolor_map
-from ..data import COUNTRIES
 from ..search import find_countries
 
 
@@ -12,14 +11,6 @@ def _status_text(query, matches):
     if not matches:
         return 'No countries match'
     return '1 country matches' if len(matches) == 1 else f'{len(matches)} countries match'
-
-
-def _single_match(matches):
-    """Name and position of the only match, or None when there are more or none."""
-    if len(matches) != 1:
-        return None
-    country = COUNTRIES[COUNTRIES['common_name'].isin(matches)].iloc[0]
-    return {'name': country['common_name'], 'lat': country['lat'], 'lon': country['long']}
 
 
 def register(app):
@@ -33,4 +24,8 @@ def register(app):
     def update_map(query, dark_mode):
         matches = find_countries(query)
         theme = 'dark' if dark_mode else 'light'
-        return recolor_map(matches, theme), _status_text(query, matches), _single_match(matches)
+        if ctx.triggered_id == 'dark-mode':
+            only_match = no_update  # changing the theme is not a new search
+        else:
+            only_match = next(iter(matches)) if len(matches) == 1 else None
+        return recolor_map(matches, theme), _status_text(query, matches), only_match

@@ -1,0 +1,344 @@
+/* Country side panel */
+.country-panel {
+    position: absolute;
+    inset: 1rem 1rem 1rem auto;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    width: var(--panel-width);
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    visibility: hidden;
+    transform: translateX(calc(100% + 2rem));
+}
+
+.country-panel.open {
+    visibility: visible;
+    transform: none;
+}
+
+/* Make room for the panel */
+.page:has(.country-panel.open) .header {
+    right: calc(var(--panel-width) + 2rem);
+}
+
+.page:has(.country-panel.open) .map-controls {
+    transform: translateX(calc(-1rem - var(--panel-width)));
+}
+
+.panel-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 1;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 50%;
+    color: var(--text-muted);
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.panel-close:hover {
+    background: color-mix(in srgb, var(--gold) 20%, transparent);
+    color: var(--text);
+}
+
+.country-panel button:focus-visible,
+.country-panel a:focus-visible,
+.country-panel summary:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 1px;
+}
+
+/* Header */
+.panel-fade {
+    animation: panel-fade 0.35s ease;
+}
+
+@keyframes panel-fade {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+}
+
+.panel-identity {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.4rem 3.2rem 1rem 1.4rem;
+}
+
+.panel-flag {
+    flex: none;
+    width: 92px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+}
+
+.panel-title {
+    margin: 0;
+    color: var(--title);
+    font-family: var(--serif);
+    font-size: 1.9rem;
+    font-weight: 600;
+    line-height: 1.05;
+}
+
+.panel-official-name {
+    margin-top: 0.25rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+}
+
+.panel-region {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+}
+
+.key-numbers {
+    display: grid;
+    grid-template-columns: 1.25fr 1.15fr 0.8fr 0.9fr;
+    margin: 0 1.4rem;
+    padding: 0.7rem 0;
+    border-block: 1px solid var(--gold);
+}
+
+.key-number + .key-number {
+    padding-left: 0.7rem;
+    border-left: 1px solid var(--line);
+}
+
+.key-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.key-label,
+.key-year {
+    color: var(--text-muted);
+    font-size: 0.7rem;
+}
+
+/* Tabs. The content scrolls and the header stays. */
+.panel-tabs.nav-tabs {
+    flex: none;
+    justify-content: space-between;
+    padding: 0.4rem 1.4rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.panel-tabs .nav-link {
+    padding: 0.6rem 0.2rem;
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.panel-tabs .nav-link:hover {
+    color: var(--text);
+}
+
+.panel-tabs .nav-link.active {
+    background: none;
+    border-color: var(--gold);
+    color: var(--title);
+    font-weight: 600;
+}
+
+.country-panel .tab-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 1.1rem 1.4rem 1.6rem;
+    font-size: 0.85rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+}
+
+.panel-section + .panel-section,
+.panel-description + .panel-section {
+    margin-top: 1.5rem;
+}
+
+.panel-section-title {
+    margin: 0 0 0.5rem;
+    color: var(--title);
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.panel-section p,
+.panel-description {
+    margin: 0 0 0.6rem;
+    line-height: 1.55;
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    margin: 0;
+}
+
+.facts dt,
+.facts dd {
+    margin: 0;
+    padding: 0.42rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+    overflow-wrap: anywhere;
+}
+
+.facts dt {
+    padding-right: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.facts dd {
+    font-weight: 500;
+    text-align: right;
+}
+
+.fact-year {
+    margin-left: 0.45rem;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 400;
+}
+
+.country-panel .is-missing {
+    color: var(--text-muted);
+    font-weight: 400;
+    font-style: italic;
+}
+
+/* Comparison with the subregion */
+.compare {
+    margin-bottom: 0.9rem;
+}
+
+.compare-top {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 500;
+}
+
+.compare-track {
+    height: 6px;
+    margin: 0.3rem 0;
+    background: color-mix(in srgb, var(--line) 60%, transparent);
+    border-radius: 3px;
+}
+
+.compare-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 3px;
+}
+
+.compare-detail {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+/* Badges, country links, outside links and flag colors */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.badge-item,
+.country-link,
+.outside-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.badge-item {
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.country-link,
+.outside-link {
+    background: none;
+    text-decoration: none;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.country-link:hover,
+.outside-link:hover {
+    background: color-mix(in srgb, var(--gold) 16%, transparent);
+    border-color: var(--gold);
+}
+
+.outside-link::after {
+    content: '↗';
+    color: var(--gold);
+}
+
+.chip-flag {
+    width: 20px;
+    border-radius: 2px;
+}
+
+.swatch {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+}
+
+.country-panel summary {
+    cursor: pointer;
+    font-weight: 500;
+}
+
+/* Small screens: the panel comes up from the bottom instead */
+@media (max-width: 1000px) {
+    .country-panel {
+        inset: auto 0 0;
+        width: auto;
+        height: 62dvh;
+        border-radius: 16px 16px 0 0;
+        transform: translateY(calc(100% + 1rem));
+    }
+
+    .page:has(.country-panel.open) .header {
+        right: 1rem;
+    }
+
+    .page:has(.country-panel.open) .map-controls {
+        visibility: hidden;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .country-panel,
+    .map-controls,
+    .header,
+    .panel-fade {
+        transition: none;
+        animation: none;
+    }
+}

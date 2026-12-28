@@ -3,6 +3,8 @@
     --serif: 'Crimson Text', Georgia, serif;
     --sans: 'Montserrat', system-ui, sans-serif;
     --fade: 0.5s ease;
+    --slide: 0.5s cubic-bezier(0.22, 1, 0.36, 1); /* quick start, soft landing */
+    --panel-width: 460px;
 }
 
 :root,
@@ -16,9 +18,9 @@
     --accent: #1b5e3f;
     --gold: #b8892b;
     --shadow: 0 4px 18px rgb(74 56 14 / 18%);
-    /* Country under the mouse, read by hover_highlight.js */
-    --hover-fill: #d9a93f;
-    --hover-outline: #8a6414;
+    /* Hovered and selected countries, read by map_marks.js */
+    --mark-fill: #d9a93f;
+    --mark-outline: #8a6414;
 }
 
 [data-bs-theme='dark'] {
@@ -31,8 +33,8 @@
     --accent: #7fbf95;
     --gold: #d9b45b;
     --shadow: 0 4px 18px rgb(0 0 0 / 40%);
-    --hover-fill: #d9b45b;
-    --hover-outline: #f0cf7a;
+    --mark-fill: #d9b45b;
+    --mark-outline: #f0cf7a;
 }
 
 body {
@@ -48,10 +50,11 @@ body {
 .search-input.form-control,
 .search-status,
 .toggle-face,
+.country-panel,
 .map-controls,
 .control-button,
 .control-icon {
-    transition: background-color var(--fade), border-color var(--fade), color var(--fade), box-shadow 0.2s;
+    transition: background-color var(--fade), border-color var(--fade), color var(--fade), box-shadow 0.2s, transform var(--slide), visibility var(--slide);
 }
 
 /* Picture of the old map, see theme.js */

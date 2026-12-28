@@ -4,7 +4,9 @@ window.dash_clientside = window.dash_clientside || {};
 window.dash_clientside.hover = {
     show(hoverData) {
         window.dash_clientside.tooltip.show(hoverData);
-        window.dash_clientside.hoverHighlight.show(hoverData);
+        const point = hoverData?.points[0];
+        const name = point?.customdata?.[0];
+        window.mapMarks.set('hover', name ? { name, lat: point.lat, lon: point.lon } : null);
     },
 };
 
