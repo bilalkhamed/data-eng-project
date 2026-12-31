@@ -3,13 +3,8 @@ from dash import html
 
 from ...data import NAME_BY_CODE
 from ...formatting import NO_DATA, is_missing, parse, split, words, yes_no
+from ...groups import GROUPS
 from .parts import badges, country_link, facts, section
-
-GROUPS = {
-    'african_union': 'African Union', 'arab_league': 'Arab League', 'asean': 'ASEAN', 'brics': 'BRICS',
-    'commonwealth': 'Commonwealth', 'eu': 'EU', 'eurozone': 'Eurozone', 'g7': 'G7', 'g20': 'G20',
-    'nato': 'NATO', 'oecd': 'OECD', 'opec': 'OPEC', 'schengen': 'Schengen Area',
-}
 
 
 def _un_status(country):

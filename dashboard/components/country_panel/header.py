@@ -3,6 +3,7 @@ from dash import html
 
 from ...formatting import NO_DATA, number, short_number
 from ...metrics import METRICS
+from ..old_data import year_with_badge
 from .parts import term
 
 
@@ -26,9 +27,9 @@ def panel_header(country):
     ]
     numbers = [
         _key_number('Population', short_number(country['population'])),
-        _key_number('GDP per person', number(country['gdp_per_capita_ppp'], prefix='$'), METRICS['gdp_per_capita_ppp'].year(country)),
-        _key_number('HDI', number(country['hdi'], 3), METRICS['hdi'].year(country)),
-        _key_number('Happiness', number(country['happiness_score'], 1), METRICS['happiness_score'].year(country)),
+        _key_number('GDP per person', number(country['gdp_per_capita_ppp'], prefix='$'), year_with_badge(METRICS['gdp_per_capita_ppp'], country)),
+        _key_number('HDI', number(country['hdi'], 3), year_with_badge(METRICS['hdi'], country)),
+        _key_number('Happiness', number(country['happiness_score'], 1), year_with_badge(METRICS['happiness_score'], country)),
     ]
     return html.Div(
         [

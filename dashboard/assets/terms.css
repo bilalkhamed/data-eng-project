@@ -31,3 +31,40 @@
 .explanation[hidden] {
     display: none;
 }
+
+/* Values that are much older than the rest */
+.old-data {
+    display: inline-block;
+    padding: 0.05rem 0.45rem;
+    background: var(--badge);
+    border-radius: 6px;
+    color: var(--badge-text);
+    font-size: 0.65rem;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+.old-data[data-explanation] {
+    margin-left: 0.4rem;
+    cursor: help;
+}
+
+.old-data[hidden] {
+    display: none;
+}
+
+.key-number .old-data {
+    display: block;
+    width: fit-content;
+    margin: 0.15rem 0 0;
+}
+
+.legend-old {
+    margin-top: 0.5rem;
+    color: var(--text-muted);
+}
+
+.legend-old .old-data {
+    margin: 0 0.45rem 0 0;
+}

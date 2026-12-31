@@ -35,9 +35,10 @@ def _heat_colorscale(theme):
 
 
 def _hover_data(countries, metric=None):
-    """Name, flag and a line of text for each country, in the order used by assets/tooltip.js."""
+    """Name, flag, a line of text and whether it is old data, in the order used by assets/tooltip.js."""
     lines = [metric.text_with_year(row) for _, row in countries.iterrows()] if metric else countries['subregion']
-    return [list(item) for item in zip(countries['common_name'], countries['flag_url'], lines)]
+    old = [metric.is_old(row) for _, row in countries.iterrows()] if metric else [False] * len(countries)
+    return [list(item) for item in zip(countries['common_name'], countries['flag_url'], lines, old)]
 
 
 def build_map(theme='light'):

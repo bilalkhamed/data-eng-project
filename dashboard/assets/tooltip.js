@@ -29,7 +29,7 @@
                 card.hidden = true;
                 return;
             }
-            const [name, flagUrl, detail] = country;
+            const [name, flagUrl, detail, isOld] = country;
             const flag = document.getElementById('tooltip-flag');
             if (flag.getAttribute('src') !== flagUrl) {
                 flag.hidden = true; // stays hidden if there is no flag or it cannot load
@@ -39,6 +39,7 @@
             }
             document.getElementById('tooltip-name').textContent = name;
             document.getElementById('tooltip-detail').textContent = detail;
+            document.getElementById('tooltip-old').hidden = !isOld;
             card.hidden = false;
             place();
         },

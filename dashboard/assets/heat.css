@@ -118,7 +118,7 @@
 
 /* No room for everything in one row next to the open panel */
 @media (max-width: 1500px) {
-    .page:has(.country-panel.open) .metric-picker {
+    .page:has(.country-panel.open) .map-tools {
         grid-row: 2;
         grid-column: 1 / -1;
         justify-self: start;
@@ -126,21 +126,27 @@
 }
 
 @media (max-width: 1000px) {
-    .page:has(.country-panel.open) .metric-picker {
+    .page:has(.country-panel.open) .map-tools {
         display: none;
     }
 }
 
 @media (max-width: 800px) {
-    .metric-picker {
+    .map-tools {
         grid-row: 3;
         grid-column: 1 / -1;
+    }
+
+    .metric-picker {
+        flex: 1;
+        min-width: 0;
     }
 
     .picker-select.form-select,
     .picker-select.form-select:focus {
         flex: 1;
         width: auto;
+        min-width: 0;
     }
 
     .legend {

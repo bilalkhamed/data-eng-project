@@ -24,7 +24,10 @@
             const names = country && [country.name, other?.name];
             const isNew = country && (names[0] !== shown?.[0] || (other && names[1] !== shown[1]));
             shown = names;
-            if (isNew) window.mapView.goTo(country, other);
+            if (isNew) {
+                window.filterCard.close(); // it would cover the country
+                window.mapView.goTo(country, other);
+            }
         },
     };
 

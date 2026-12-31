@@ -17,6 +17,7 @@ def page_layout():
             dcc.Store(id='selected-country'),  # the country shown in the side panel
             dcc.Store(id='compare-with'),  # the first country of a comparison
             dcc.Store(id='picked-suggestion'),  # the country picked in the list under the search box
+            dcc.Store(id='filtered-countries'),  # names that match the filters, or None without filters
             world_map(),
             header(),
             map_controls(),

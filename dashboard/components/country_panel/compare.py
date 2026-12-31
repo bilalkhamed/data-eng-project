@@ -3,9 +3,10 @@ from dash import html
 
 from ...data import COUNTRIES, NAME_BY_CODE
 from ...formatting import NO_DATA, is_missing, number, split
+from ...groups import GROUPS
 from ...metrics import METRICS
+from ..old_data import year_with_badge
 from .parts import section, term
-from .society import GROUPS
 
 # Position of each value among all countries, from 0 (lowest) to 1 (highest).
 _POSITIONS = COUNTRIES.set_index('common_name')[list(METRICS)].rank(pct=True)
@@ -32,7 +33,7 @@ def _value(country, metric, side):
         [
             html.Div(text, className='compare-value'),
             html.Div(html.Div(style={'width': f'{width:.0f}%'}, className='compare-bar-fill'), className='compare-track'),
-            html.Div(metric.year(country), className='key-year'),
+            html.Div(year_with_badge(metric, country), className='key-year'),
         ],
         className=f'compare-cell side-{side}',
     )

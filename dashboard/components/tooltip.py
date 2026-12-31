@@ -10,6 +10,7 @@ def country_tooltip():
                 [
                     html.Div(id='tooltip-name', className='tooltip-name'),
                     html.Div(id='tooltip-detail', className='tooltip-detail'),
+                    html.Div('Old Data', id='tooltip-old', className='old-data', hidden=True),
                 ]
             ),
         ],

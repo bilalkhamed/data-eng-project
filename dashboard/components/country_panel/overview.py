@@ -4,6 +4,7 @@ from dash import html
 from ...data import COMPARED_METRICS
 from ...formatting import is_missing, ordinal
 from ...metrics import METRICS
+from ..old_data import old_data_badge
 from .parts import facts, metric_rows, section
 
 COUNTS_NOTE = (
@@ -31,7 +32,7 @@ def _comparison(country, metric, scope):
     return html.Div(
         [
             html.Div(
-                [html.Span(label), html.Strong(f"{ordinal(int(country[f'{metric}_{scope}_position']))} of {peers}")],
+                [html.Span([label, old_data_badge() if METRICS[metric].is_old(country) else None]), html.Strong(f"{ordinal(int(country[f'{metric}_{scope}_position']))} of {peers}")],
                 className='compare-top',
             ),
             html.Div(html.Div(style={'width': f'{share:.0f}%'}, className='compare-fill'), className='compare-track'),

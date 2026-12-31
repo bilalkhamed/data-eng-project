@@ -25,6 +25,8 @@
     --first-fill: #4d8fc4;
     --first-outline: #1f5682;
     --bar-a: #2f6fa3;
+    --badge: #d6d3cd;
+    --badge-text: #45423c;
     --bar-b: #b8892b;
 }
 
@@ -43,6 +45,8 @@
     --first-fill: #4d8fc4;
     --first-outline: #9fd0f5;
     --bar-a: #4d8fc4;
+    --badge: #59625e;
+    --badge-text: #f1f1ee;
     --bar-b: #b8913a;
 }
 
@@ -59,6 +63,8 @@ body {
 .search-input.form-control,
 .search-status,
 .metric-picker,
+.filter-button,
+.filter-card,
 .picker-select.form-select,
 .legend,
 .toggle-face,

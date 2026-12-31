@@ -5,6 +5,7 @@ from ...data import get_country
 from ...explanations import EXPLANATIONS
 from ...formatting import NO_DATA
 from ...metrics import METRICS
+from ..old_data import year_with_badge
 
 
 def section(title, *children):
@@ -22,7 +23,7 @@ def term(label):
 
 
 def metric_rows(country):
-    return [(metric.label, metric.text(country), metric.year(country)) for metric in METRICS.values()]
+    return [(metric.label, metric.text(country), year_with_badge(metric, country)) for metric in METRICS.values()]
 
 
 def facts(rows):

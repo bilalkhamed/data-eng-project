@@ -36,3 +36,11 @@ def positions(metric, countries):
     if metric.log_scale:
         values, low, high = np.log(values), np.log(low), np.log(high)
     return (values - low) / (high - low)
+
+
+def value_at(metric, position):
+    """The value at a position on the color scale: the opposite of positions()."""
+    scale = scale_of(metric)
+    if metric.log_scale:
+        return float(np.exp(np.log(scale.low) + position * (np.log(scale.high) - np.log(scale.low))))
+    return scale.low + position * (scale.high - scale.low)

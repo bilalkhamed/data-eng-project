@@ -4,6 +4,7 @@ from dash import html
 from ..config import HEAT_COLORS, NO_DATA_COLORS
 from ..data import COUNTRIES
 from ..heat import scale_of
+from .old_data import old_data_badge
 
 
 def legend():
@@ -32,6 +33,7 @@ def legend_content(metric):
     low, middle, high = (metric.rounded_text(value) for value in (scale.low, scale.middle, scale.high))
     missing = int(COUNTRIES[metric.column].isna().sum())
     notes = [_years(metric), 'Log scale' if metric.log_scale else '']
+    old = sum(metric.is_old(row) for _, row in COUNTRIES.iterrows())
     return [
         html.H2(metric.label, className='legend-title'),
         html.P(metric.explanation, className='legend-explanation'),
@@ -52,4 +54,5 @@ def legend_content(metric):
             ],
             className='legend-notes',
         ),
+        html.Div([old_data_badge(), f'{old} countries'], className='legend-old') if old else None,
     ]

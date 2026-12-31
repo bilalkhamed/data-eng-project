@@ -51,6 +51,12 @@ _has_shape = COUNTRIES['common_name'].isin(_names_with_shapes())
 AREAS = COUNTRIES[_has_shape]
 DOTS = COUNTRIES[~_has_shape | (COUNTRIES['area_km'] < DOT_MAX_AREA_KM)]
 
+# Values are the newest available for each country, and some are from long ago. The
+# age counts from the newest data and not from today, so it does not change over time.
+NEWEST_YEAR = int(COUNTRIES.filter(regex='_year$').select_dtypes('number').max().max())
+MAX_AGE_YEARS = 5
+OLDEST_CURRENT_YEAR = NEWEST_YEAR - MAX_AGE_YEARS
+
 NAME_BY_CODE = COUNTRIES.dropna(subset=['alpha_3']).set_index('alpha_3')['common_name'].to_dict()
 _BY_NAME = COUNTRIES.set_index('common_name', drop=False)
 

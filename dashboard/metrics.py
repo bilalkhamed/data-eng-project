@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from functools import partial
 from typing import Callable
 
+from .data import OLDEST_CURRENT_YEAR
 from .formatting import number, short_number, year
 
 
@@ -24,6 +25,10 @@ class Metric:
 
     def year(self, country):
         return year(country[self.year_column]) if self.year_column else ''
+
+    def is_old(self, country):
+        """True when the value is more than five years older than the newest data."""
+        return bool(self.year_column and country[self.year_column] < OLDEST_CURRENT_YEAR)
 
     def text_with_year(self, country):
         when = self.year(country)
