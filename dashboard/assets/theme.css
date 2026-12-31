@@ -1,0 +1,91 @@
+/* Atlas theme: cream paper, deep green and a touch of gold. */
+:root {
+    --serif: 'Crimson Text', Georgia, serif;
+    --sans: 'Montserrat', system-ui, sans-serif;
+    --fade: 0.5s ease;
+    --slide: 0.5s cubic-bezier(0.22, 1, 0.36, 1); /* quick start, soft landing */
+    --panel-width: 460px;
+}
+
+:root,
+[data-bs-theme='light'] {
+    --sea: #f3ead6;
+    --surface: #fffaf0;
+    --line: #dccfae;
+    --text: #1f2a24;
+    --text-muted: #625c4c;
+    --title: #0b3d2e;
+    --accent: #1b5e3f;
+    --gold: #b8892b;
+    --shadow: 0 4px 18px rgb(74 56 14 / 18%);
+    /* Hovered and selected countries, read by map_marks.js */
+    --mark-fill: #d9a93f;
+    --mark-outline: #8a6414;
+    /* First country of a comparison: on the map, and the bars of both */
+    --first-fill: #4d8fc4;
+    --first-outline: #1f5682;
+    --bar-a: #2f6fa3;
+    --badge: #d6d3cd;
+    --badge-text: #45423c;
+    --bar-b: #b8892b;
+}
+
+[data-bs-theme='dark'] {
+    --sea: #0e241b;
+    --surface: #143127;
+    --line: #2f5143;
+    --text: #f1ead8;
+    --text-muted: #b5bfae;
+    --title: #f1ead8;
+    --accent: #7fbf95;
+    --gold: #d9b45b;
+    --shadow: 0 4px 18px rgb(0 0 0 / 40%);
+    --mark-fill: #d9b45b;
+    --mark-outline: #f0cf7a;
+    --first-fill: #4d8fc4;
+    --first-outline: #9fd0f5;
+    --bar-a: #4d8fc4;
+    --badge: #59625e;
+    --badge-text: #f1f1ee;
+    --bar-b: #b8913a;
+}
+
+body {
+    background: var(--sea);
+    color: var(--text);
+    font-family: var(--sans);
+}
+
+/* Cards change color gradually when the theme changes */
+.header-title,
+.search-bar,
+.search-bar::before,
+.search-input.form-control,
+.search-status,
+.metric-picker,
+.view-switch,
+.filter-button,
+.filter-card,
+.picker-select.form-select,
+.legend,
+.toggle-face,
+.country-panel,
+.map-controls,
+.control-button,
+.control-icon {
+    transition: background-color var(--fade), border-color var(--fade), color var(--fade), box-shadow 0.2s, transform var(--slide), visibility var(--slide);
+}
+
+/* Picture of the old map, see theme.js */
+.map-cover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    transition: opacity var(--fade);
+}
+
+.map-cover.fade-out {
+    opacity: 0;
+}

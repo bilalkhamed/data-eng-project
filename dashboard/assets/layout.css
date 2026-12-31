@@ -1,0 +1,63 @@
+/* The map fills the window and everything else floats over it */
+.page {
+    position: relative;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.header {
+    position: absolute;
+    inset: 1rem 1rem auto;
+    z-index: 11; /* suggestions go over the panel on phones */
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 440px) auto 1fr;
+    align-items: center;
+    gap: 0.75rem;
+    pointer-events: none; /* the map stays usable between the cards */
+    transition: right var(--slide);
+}
+
+.header > * {
+    pointer-events: auto;
+}
+
+/* Title card with a thin gold inner frame, like the title on a printed map */
+.header-title {
+    height: 48px;
+    margin: 0;
+    padding: 0 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    outline: 1px solid var(--gold);
+    outline-offset: -5px;
+    box-shadow: var(--shadow);
+    color: var(--title);
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 46px;
+    white-space: nowrap;
+}
+
+@media (max-width: 800px) {
+    .header {
+        grid-template-columns: 1fr auto;
+    }
+
+    .header-title {
+        justify-self: start;
+        font-size: 1.3rem;
+    }
+
+    /* The search box and the map and charts switch share a row */
+    .header .search-bar {
+        grid-row: 2;
+        grid-column: 1;
+    }
+
+    .header .view-switch {
+        grid-row: 2;
+        grid-column: 2;
+    }
+}

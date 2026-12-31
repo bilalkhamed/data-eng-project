@@ -1,0 +1,368 @@
+/* Map and charts switch */
+.view-switch {
+    display: flex;
+    height: 48px;
+    padding: 4px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+}
+
+.view-switch .form-check {
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.view-label {
+    height: 100%;
+    padding: 0 0.9rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.view-option {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: 100%;
+}
+
+.view-option .control-icon {
+    width: 17px;
+    height: 17px;
+}
+
+.btn-check:checked + .view-label {
+    background: var(--accent);
+    color: var(--surface);
+}
+
+.btn-check:checked + .view-label .control-icon {
+    background: var(--surface);
+}
+
+.btn-check:focus-visible + .view-label {
+    outline: 2px solid var(--gold);
+    outline-offset: 1px;
+}
+
+/* Only one of the two is there at a time */
+[data-view='charts'] :is(.world-map, .map-cover, .map-controls, .legend, .only-map),
+:root:not([data-view='charts']) :is(.charts-page, .only-charts) {
+    visibility: hidden;
+}
+
+:is(.charts-page, .chart-card) {
+    transition: background-color var(--fade), border-color var(--fade);
+}
+
+[data-view='charts'] :is(.map-controls, .legend) {
+    transition: none;
+}
+
+[data-view='charts'] .only-map,
+:root:not([data-view='charts']) .only-charts {
+    display: none;
+}
+
+/* The page itself: below the header, and next to the side panel */
+.charts-page {
+    --header-space: 5rem;
+    position: absolute;
+    inset: 0;
+    padding: 0 1rem 1rem;
+    border-top: var(--header-space) solid var(--sea); /* cards scroll out of sight below the header */
+    overflow-y: auto;
+    background: var(--sea);
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+    container-type: inline-size;
+}
+
+.region-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.2rem;
+    padding: 0.2rem 0.3rem 0.8rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.region-dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    margin-right: 0.45rem;
+    border-radius: 50%;
+}
+
+.chart-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.chart-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 1rem 1.2rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.chart-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.chart-title {
+    margin: 0;
+    color: var(--title);
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 600;
+}
+
+.chart-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+}
+
+.chart-controls {
+    margin-left: auto;
+}
+
+/* In a narrow card the title and the download button share a row, and the menus go below */
+.chart-card {
+    container-type: inline-size;
+}
+
+@container (max-width: 1000px) {
+    .chart-title {
+        flex: 1;
+    }
+
+    .chart-controls {
+        order: 1;
+        flex-basis: 100%;
+        margin-left: 0;
+    }
+}
+
+.export-button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+}
+
+.export-button .control-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.export-button:hover {
+    border-color: var(--gold);
+}
+
+.export-button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 1px;
+}
+
+.export-button:disabled {
+    opacity: 0.5;
+}
+
+.chart-menu-field {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+}
+
+.chart-menu-label {
+    color: var(--text-muted);
+}
+
+.chart-menu.form-select {
+    width: auto;
+    padding: 0.25rem 2rem 0.25rem 0.8rem;
+    background-color: transparent;
+    border-color: var(--line);
+    border-radius: 16px;
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.chart-menu.form-select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 25%, transparent);
+}
+
+.chart-switch.form-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 0.8rem;
+}
+
+.chart-switch .form-check-input {
+    width: 2rem;
+    height: 1.1rem;
+    margin: 0;
+    background-color: var(--line);
+    border-color: var(--line);
+    cursor: pointer;
+}
+
+.chart-switch .form-check-input:checked {
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+.chart-switch .form-check-input:focus {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 30%, transparent);
+}
+
+.chart-switch .form-check-label {
+    margin: 0;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.chart-menu option {
+    background: var(--surface);
+}
+
+.chart {
+    flex: 1;
+    height: 380px;
+    min-height: 380px;
+}
+
+.card-bars .chart {
+    height: 600px;
+    min-height: 600px;
+}
+
+.card-correlations .chart,
+.card-histogram .chart {
+    height: 460px;
+    min-height: 460px;
+}
+
+.chart-note.chart-hint {
+    margin-top: 0.2rem;
+    font-weight: 600;
+}
+
+.chart-note {
+    margin: 0.5rem 0 0;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    line-height: 1.45;
+}
+
+/* Page colors inside the charts, so they change together with the theme */
+.chart .main-svg text:not(.heatmap-label text, .heatmap-label) {
+    fill: var(--text) !important;
+}
+
+/* Plotly picks white or gray for the numbers in a heatmap. The gray is too weak. */
+.chart .heatmap-label text[style*='fill: rgb(68, 68, 68)'] {
+    fill: #10201a !important;
+}
+
+.chart .gridlayer path {
+    stroke: var(--line) !important;
+    stroke-opacity: 0.6 !important;
+}
+
+.chart .scatterlayer .textpoint text {
+    paint-order: stroke;
+    stroke: var(--surface);
+    stroke-width: 4px;
+}
+
+.card-correlations .chart .nsewdrag,
+.card-bars .chart .barlayer .point path,
+.chart .scatterlayer .point {
+    cursor: pointer;
+}
+
+/* Two columns, with the tall bar chart on the right */
+@container (min-width: 1050px) {
+    .chart-grid {
+        grid-template-columns: 3fr 2fr;
+    }
+
+    .card-bars {
+        grid-row: 1 / 3;
+        grid-column: 2;
+    }
+
+    .card-histogram {
+        grid-row: 3;
+        grid-column: 2;
+    }
+
+    .card-correlations {
+        grid-row: 3;
+        grid-column: 1;
+    }
+}
+
+@media (min-width: 1001px) {
+    .page:has(.country-panel.open) .charts-page {
+        right: calc(var(--panel-width) + 1rem);
+    }
+}
+
+/* Where the header has two rows, see heat.css */
+@media (min-width: 1001px) and (max-width: 1750px) {
+    .page:has(.country-panel.open) .charts-page {
+        --header-space: 8.75rem;
+    }
+}
+
+@media (max-width: 1150px) {
+    .charts-page {
+        --header-space: 8.75rem;
+    }
+}
+
+@media (max-width: 800px) {
+    .charts-page {
+        --header-space: 12.5rem; /* three rows */
+    }
+
+    .view-name {
+        position: absolute;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .chart-card {
+        padding: 0.8rem;
+    }
+}
