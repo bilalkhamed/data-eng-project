@@ -3,6 +3,7 @@ from dash import dcc, html
 
 from .components.country_panel import country_panel
 from .components.header import header
+from .components.legend import legend
 from .components.map_controls import map_controls
 from .components.tooltip import country_tooltip
 from .components.world_map import world_map
@@ -19,6 +20,7 @@ def page_layout():
             world_map(),
             header(),
             map_controls(),
+            legend(),
             country_panel(),
             country_tooltip(),
         ],

@@ -12,10 +12,6 @@
         window.mapMarks.set(id, hasShape ? { name: country.name } : country);
     }
 
-    function link(country, other) {
-        return `?country=${country.slug}${other ? `&compare=${other.slug}` : ''}`;
-    }
-
     window.dash_clientside = window.dash_clientside || {};
     window.dash_clientside.selection = {
         // first is the country that the selected one is compared with, if any.
@@ -23,8 +19,7 @@
             const other = country && first && first.name !== country.name ? first : null;
             markOnMap('selected', country);
             markOnMap('first', other);
-            // A link to this country, without adding a step to the Back button.
-            history.replaceState(null, '', country ? link(country, other) : window.location.pathname);
+            window.pageLink.update({ country: country?.slug, compare: other?.slug });
             // Starting or ending a comparison leaves the map where it is.
             const names = country && [country.name, other?.name];
             const isNew = country && (names[0] !== shown?.[0] || (other && names[1] !== shown[1]));

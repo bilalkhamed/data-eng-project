@@ -9,6 +9,9 @@
         hover: { tint: 0.3, line: 2, features: [], color: '--mark' },
     };
 
+    // A tint would change the colors of a heatmap.
+    let outlineOnly = false;
+
     function addLayers(map, id, { tint, line }) {
         const area = ['==', ['geometry-type'], 'Polygon'];
         const dot = ['==', ['geometry-type'], 'Point'];
@@ -33,9 +36,17 @@
         const fill = css.getPropertyValue(`${marks[id].color}-fill`).trim();
         const outline = css.getPropertyValue(`${marks[id].color}-outline`).trim();
         map.setPaintProperty(`${id}-fill`, 'fill-color', fill);
-        map.setPaintProperty(`${id}-line`, 'line-color', outline);
+        // The brighter color stands out more from the greens of a heatmap.
+        map.setPaintProperty(`${id}-line`, 'line-color', outlineOnly ? fill : outline);
+        map.setPaintProperty(`${id}-line`, 'line-width', marks[id].line + (outlineOnly ? 1.5 : 0));
         map.setPaintProperty(`${id}-dot`, 'circle-color', fill);
-        map.setPaintProperty(`${id}-dot`, 'circle-stroke-color', outline);
+        map.setPaintProperty(`${id}-dot`, 'circle-stroke-color', outlineOnly ? fill : outline);
+    }
+
+    function applyTint(map, id) {
+        const tint = outlineOnly ? 0 : marks[id].tint;
+        map.setPaintProperty(`${id}-fill`, 'fill-opacity', tint);
+        map.setPaintProperty(`${id}-dot`, 'circle-opacity', tint);
     }
 
     function draw(id) {
@@ -44,6 +55,7 @@
         if (!map.getSource(id)) addLayers(map, id, marks[id]);
         raiseLayers(map, id);
         applyThemeColors(map, id);
+        applyTint(map, id);
         map.getSource(id).setData({ type: 'FeatureCollection', features: marks[id].features });
     }
 
@@ -60,6 +72,10 @@
                 marks[id].features.push({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [country.lon, country.lat] } });
             }
             draw(id);
+        },
+        setOutlineOnly(value) {
+            outlineOnly = value;
+            this.redraw();
         },
         redraw() {
             Object.keys(marks).filter((id) => marks[id].features.length).forEach(draw);

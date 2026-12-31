@@ -25,6 +25,14 @@ class Metric:
     def year(self, country):
         return year(country[self.year_column]) if self.year_column else ''
 
+    def text_with_year(self, country):
+        when = self.year(country)
+        return f'{self.text(country)} ({when})' if when else self.text(country)
+
+    def rounded_text(self, value):
+        """For the legend, where 112,771,738 would be too exact."""
+        return short_number(value) if value >= 1e6 and self.format is number else self.format(value)
+
 
 _METRICS = [
     Metric('population', 'Population', number,

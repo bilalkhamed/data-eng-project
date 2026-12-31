@@ -10,7 +10,7 @@
     inset: 1rem 1rem auto;
     z-index: 11; /* suggestions go over the panel on phones */
     display: grid;
-    grid-template-columns: auto minmax(0, 440px) 1fr;
+    grid-template-columns: auto minmax(0, 440px) auto 1fr;
     align-items: center;
     gap: 0.75rem;
     pointer-events: none; /* the map stays usable between the cards */

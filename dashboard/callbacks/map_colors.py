@@ -1,7 +1,8 @@
-"""Recolors the map when the user types in the search box or changes the theme."""
+"""Recolors the map when the search, the metric or the theme changes."""
 from dash import Input, Output, ctx, no_update
 
 from ..components.world_map import recolor_map
+from ..metrics import METRICS
 from ..search import find_countries
 
 
@@ -19,13 +20,15 @@ def register(app):
         Output('search-status', 'children'),
         Output('single-match', 'data'),
         Input('country-search', 'value'),
+        Input('color-metric', 'value'),
         Input('dark-mode', 'value'),
     )
-    def update_map(query, dark_mode):
+    def update_map(query, metric, dark_mode):
         matches = find_countries(query)
-        theme = 'dark' if dark_mode else 'light'
-        if ctx.triggered_id == 'dark-mode':
-            only_match = no_update  # changing the theme is not a new search
+        if ctx.triggered_id in ('dark-mode', 'color-metric'):
+            only_match = no_update  # this is not a new search
         else:
             only_match = matches[0] if len(matches) == 1 else None
-        return recolor_map(matches, theme), _status_text(query, matches), only_match
+        highlighted = matches if (query or '').strip() else None
+        figure = recolor_map('dark' if dark_mode else 'light', highlighted, METRICS.get(metric))
+        return figure, _status_text(query, matches), only_match
