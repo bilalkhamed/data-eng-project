@@ -1,10 +1,12 @@
-// Tints and outlines two countries: the one under the mouse and the selected one.
+// Tints and outlines countries: the one under the mouse, the selected one and the
+// one it is compared with.
 // It draws on Plotly's underlying MapLibre map directly, because asking Plotly
 // to redraw every country on each mouse move would be slow.
 (function () {
     const marks = {
-        selected: { tint: 0.45, line: 2.5, features: [] },
-        hover: { tint: 0.3, line: 2, features: [] },
+        first: { tint: 0.45, line: 2.5, features: [], color: '--first' },
+        selected: { tint: 0.45, line: 2.5, features: [], color: '--mark' },
+        hover: { tint: 0.3, line: 2, features: [], color: '--mark' },
     };
 
     function addLayers(map, id, { tint, line }) {
@@ -28,8 +30,8 @@
 
     function applyThemeColors(map, id) {
         const css = getComputedStyle(document.documentElement);
-        const fill = css.getPropertyValue('--mark-fill').trim();
-        const outline = css.getPropertyValue('--mark-outline').trim();
+        const fill = css.getPropertyValue(`${marks[id].color}-fill`).trim();
+        const outline = css.getPropertyValue(`${marks[id].color}-outline`).trim();
         map.setPaintProperty(`${id}-fill`, 'fill-color', fill);
         map.setPaintProperty(`${id}-line`, 'line-color', outline);
         map.setPaintProperty(`${id}-dot`, 'circle-color', fill);

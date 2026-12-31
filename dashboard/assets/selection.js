@@ -1,22 +1,35 @@
-// Reacts to the selected country, and lets go of it on Esc or a click on the sea.
+// Reacts to the selected country and the one it is compared with, and lets go of it on Esc or a click on the sea.
 (function () {
     const CLICK_TOLERANCE_PX = 5; // more movement than this is a drag
     const HIT_PX = 8; // same as hoverdistance in world_map.py
     let pressedAt = null;
 
-    async function markOnMap(country) {
+    let shown = null; // names of the countries the map last moved for
+
+    async function markOnMap(id, country) {
         const hasShape = country && (await window.worldMap.shapes).has(country.name);
         // Countries without a shape are dots, so mark the dot instead.
-        window.mapMarks.set('selected', hasShape ? { name: country.name } : country);
+        window.mapMarks.set(id, hasShape ? { name: country.name } : country);
+    }
+
+    function link(country, other) {
+        return `?country=${country.slug}${other ? `&compare=${other.slug}` : ''}`;
     }
 
     window.dash_clientside = window.dash_clientside || {};
     window.dash_clientside.selection = {
-        show(country) {
-            markOnMap(country);
+        // first is the country that the selected one is compared with, if any.
+        show(country, first) {
+            const other = country && first && first.name !== country.name ? first : null;
+            markOnMap('selected', country);
+            markOnMap('first', other);
             // A link to this country, without adding a step to the Back button.
-            history.replaceState(null, '', country ? `?country=${country.slug}` : window.location.pathname);
-            if (country) window.mapView.goTo(country);
+            history.replaceState(null, '', country ? link(country, other) : window.location.pathname);
+            // Starting or ending a comparison leaves the map where it is.
+            const names = country && [country.name, other?.name];
+            const isNew = country && (names[0] !== shown?.[0] || (other && names[1] !== shown[1]));
+            shown = names;
+            if (isNew) window.mapView.goTo(country, other);
         },
     };
 

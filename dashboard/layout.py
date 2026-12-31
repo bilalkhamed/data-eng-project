@@ -14,6 +14,8 @@ def page_layout():
             dcc.Location(id='url', refresh=False),
             dcc.Store(id='single-match'),  # name of the country, when a search finds only one
             dcc.Store(id='selected-country'),  # the country shown in the side panel
+            dcc.Store(id='compare-with'),  # the first country of a comparison
+            dcc.Store(id='picked-suggestion'),  # the country picked in the list under the search box
             world_map(),
             header(),
             map_controls(),

@@ -2,11 +2,27 @@
 from dash import html
 
 from ...data import get_country
+from ...explanations import EXPLANATIONS
 from ...formatting import NO_DATA
+from ...metrics import METRICS
 
 
 def section(title, *children):
     return html.Section([html.H3(title, className='panel-section-title'), *children], className='panel-section')
+
+
+def term(label):
+    """The label, with its explanation on hover, focus or tap if it has one. See assets/terms.js."""
+    if label not in EXPLANATIONS:
+        return label
+    return html.Button(
+        label, type='button', className='term',
+        **{'data-explanation': EXPLANATIONS[label], 'aria-label': f'{label}. {EXPLANATIONS[label]}'},
+    )
+
+
+def metric_rows(country):
+    return [(metric.label, metric.text(country), metric.year(country)) for metric in METRICS.values()]
 
 
 def facts(rows):
@@ -14,7 +30,7 @@ def facts(rows):
     items = []
     for label, value, *year in rows:
         missing = value == NO_DATA or value is None
-        items.append(html.Dt(label))
+        items.append(html.Dt(term(label)))
         items.append(
             html.Dd(
                 [NO_DATA if missing else value, html.Span(year[0], className='fact-year') if year and year[0] else None],

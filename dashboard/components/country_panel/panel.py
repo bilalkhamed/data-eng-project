@@ -19,6 +19,14 @@ def country_panel():
         [
             html.Button('×', id='panel-close', className='panel-close', type='button', **{'aria-label': 'Close'}),
             html.Div(id='panel-header'),
+            html.Div(id='compare-view', className='compare-view'),
+            html.Div(
+                [
+                    html.Span('Now pick another country on the map or in the search box.', className='compare-hint', role='status'),
+                    html.Button('Compare with another country', id='compare-toggle', type='button', className='compare-toggle'),
+                ],
+                className='compare-actions',
+            ),
             # The tabs stay in place when the country changes, so the open tab stays open.
             dbc.Tabs(
                 [dbc.Tab(html.Div(id=f'tab-{tab_id}'), label=label, tab_id=tab_id) for tab_id, label, _ in TABS],

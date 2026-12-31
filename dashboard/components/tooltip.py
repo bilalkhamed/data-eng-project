@@ -9,7 +9,7 @@ def country_tooltip():
             html.Div(
                 [
                     html.Div(id='tooltip-name', className='tooltip-name'),
-                    html.Div(id='tooltip-hdi', className='tooltip-hdi'),
+                    html.Div(id='tooltip-region', className='tooltip-region'),
                 ]
             ),
         ],

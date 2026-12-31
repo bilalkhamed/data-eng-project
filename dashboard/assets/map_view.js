@@ -42,25 +42,36 @@
         return { right: isSheet ? 0 : panel.offsetWidth + 16, bottom: isSheet ? panel.offsetHeight : 0 };
     }
 
-    async function flyTo({ name, lat, lon }) {
+    // Countries without a shape get a small box around their dot.
+    function boundsOf({ name, lat, lon }, shapes) {
+        const shape = shapes.get(name);
+        return shape ? mainBounds(shape) : [lon - 0.5, lat - 0.5, lon + 0.5, lat + 0.5];
+    }
+
+    // One box around both. The second may move once around the world, so that
+    // Japan and the United States meet across the Pacific.
+    function around(a, b) {
+        const options = [-360, 0, 360].map((turn) => [
+            Math.min(a[0], b[0] + turn), Math.min(a[1], b[1]), Math.max(a[2], b[2] + turn), Math.max(a[3], b[3]),
+        ]);
+        return options.reduce((best, box) => (box[2] - box[0] < best[2] - best[0] ? box : best));
+    }
+
+    async function flyTo(countries) {
         await window.worldMap.ready;
-        const shape = (await window.worldMap.shapes).get(name);
+        const shapes = await window.worldMap.shapes;
         const { right, bottom } = panelSpace();
-        if (shape) {
-            const margin = Math.min(90, window.innerWidth * 0.08);
-            const header = document.querySelector('.header').getBoundingClientRect().bottom;
-            const padding = { top: header + 16, left: margin, right: margin + right, bottom: margin + bottom };
-            const bounds = mainBounds(shape);
-            const { zoom } = window.worldMap.get().cameraForBounds(bounds, { padding });
-            if (bottom && zoom < MIN_SHEET_ZOOM) {
-                const [west, south, east, north] = bounds;
-                const offset = [0, (padding.top - padding.bottom) / 2];
-                move('flyTo', [{ center: [(west + east) / 2, (south + north) / 2], offset, zoom: MIN_SHEET_ZOOM, duration: FLY_MS }]);
-            } else {
-                move('fitBounds', [bounds, { padding, maxZoom: 6, duration: FLY_MS }]);
-            }
+        const margin = Math.min(90, window.innerWidth * 0.08);
+        const header = document.querySelector('.header').getBoundingClientRect().bottom;
+        const padding = { top: header + 16, left: margin, right: margin + right, bottom: margin + bottom };
+        const bounds = countries.map((country) => boundsOf(country, shapes)).reduce(around);
+        const { zoom } = window.worldMap.get().cameraForBounds(bounds, { padding });
+        if (bottom && zoom < MIN_SHEET_ZOOM) {
+            const [west, south, east, north] = bounds;
+            const offset = [0, (padding.top - padding.bottom) / 2];
+            move('flyTo', [{ center: [(west + east) / 2, (south + north) / 2], offset, zoom: MIN_SHEET_ZOOM, duration: FLY_MS }]);
         } else {
-            move('flyTo', [{ center: [lon, lat], offset: [-right / 2, -bottom / 2], zoom: 6, duration: FLY_MS }]);
+            move('fitBounds', [bounds, { padding, maxZoom: 6, duration: FLY_MS }]);
         }
     }
 
@@ -72,11 +83,13 @@
     }
 
     window.mapView = {
-        // Fly to a country, unless the user clicked it on the map and can still see it.
-        goTo(country) {
+        // Fly to a country, or to the two being compared, unless the user clicked it
+        // on the map and can still see it.
+        goTo(country, other) {
             clearTimeout(flyTimer);
             if (country.from_map && !isBehindPanel(country)) return;
-            flyTimer = setTimeout(() => flyTo(country), country.from_map ? 0 : FLY_DELAY_MS);
+            const countries = other ? [country, other] : [country];
+            flyTimer = setTimeout(() => flyTo(countries), country.from_map ? 0 : FLY_DELAY_MS);
         },
     };
 

@@ -27,5 +27,5 @@ def register(app):
         if ctx.triggered_id == 'dark-mode':
             only_match = no_update  # changing the theme is not a new search
         else:
-            only_match = next(iter(matches)) if len(matches) == 1 else None
+            only_match = matches[0] if len(matches) == 1 else None
         return recolor_map(matches, theme), _status_text(query, matches), only_match

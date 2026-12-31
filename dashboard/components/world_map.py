@@ -8,7 +8,7 @@ from ..data import AREAS, DOTS
 # Position of each trace in the figure.
 AREA_TRACE, DOT_OUTLINE_TRACE, DOT_TRACE = 0, 1, 2
 
-HOVER_COLUMNS = ['common_name', 'flag_url', 'hdi_text']  # order used by assets/tooltip.js
+HOVER_COLUMNS = ['common_name', 'flag_url', 'subregion']  # order used by assets/tooltip.js
 
 
 def _highlight_flags(countries, highlighted):

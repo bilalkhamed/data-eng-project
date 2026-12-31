@@ -4,19 +4,36 @@ import json
 from utilities import load_data
 
 from .config import COUNTRIES_CSV, SHAPES_FILE
+from .formatting import parse
 
-# Metrics that the feature engineering notebook compares with the subregion.
-SUBREGION_METRICS = ['hdi', 'happiness_score', 'life_expectancy']
+# Metrics that the feature engineering notebook compares with the subregion. The
+# dashboard compares the same ones with the world.
+COMPARED_METRICS = ['hdi', 'happiness_score', 'life_expectancy']
+
+
+def _latest(by_year):
+    """{'2006': 33.9, '2010': 33.7} -> (33.7, 2010)"""
+    if not by_year:
+        return float('nan'), float('nan')
+    last = max(by_year)
+    return float(by_year[last]), int(last)
 
 
 def _load_countries():
     countries = load_data(COUNTRIES_CSV)
     countries['flag_url'] = countries['flag_url_png'].fillna('')
-    countries['hdi_text'] = countries['hdi'].map('{:.3f}'.format, na_action='ignore').fillna('No HDI data')
-    for metric in SUBREGION_METRICS:
-        by_subregion = countries.groupby('subregion')[metric]
-        countries[f'{metric}_position'] = by_subregion.rank(ascending=False, method='min')  # 1 is the highest
-        countries[f'{metric}_peers'] = by_subregion.transform('count')
+    latest_gini = [_latest(parse(text)) for text in countries['gini_coefficient']]
+    countries['gini'], countries['gini_year'] = zip(*latest_gini)
+    for metric in COMPARED_METRICS:
+        # Positions count from the highest. The z-score and rank for the subregion are
+        # engineered features in the CSV. These are the same two, but for the world.
+        values, by_subregion = countries[metric], countries.groupby('subregion')[metric]
+        countries[f'{metric}_subregion_position'] = by_subregion.rank(ascending=False, method='min')
+        countries[f'{metric}_subregion_peers'] = by_subregion.transform('count')
+        countries[f'{metric}_world_z'] = (values - values.mean()) / values.std()
+        countries[f'{metric}_world_rank'] = values.rank(pct=True)
+        countries[f'{metric}_world_position'] = values.rank(ascending=False, method='min')
+        countries[f'{metric}_world_peers'] = values.count()
     return countries
 
 

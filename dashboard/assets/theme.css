@@ -21,6 +21,11 @@
     /* Hovered and selected countries, read by map_marks.js */
     --mark-fill: #d9a93f;
     --mark-outline: #8a6414;
+    /* First country of a comparison: on the map, and the bars of both */
+    --first-fill: #4d8fc4;
+    --first-outline: #1f5682;
+    --bar-a: #2f6fa3;
+    --bar-b: #b8892b;
 }
 
 [data-bs-theme='dark'] {
@@ -35,6 +40,10 @@
     --shadow: 0 4px 18px rgb(0 0 0 / 40%);
     --mark-fill: #d9b45b;
     --mark-outline: #f0cf7a;
+    --first-fill: #4d8fc4;
+    --first-outline: #9fd0f5;
+    --bar-a: #4d8fc4;
+    --bar-b: #b8913a;
 }
 
 body {

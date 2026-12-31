@@ -1,14 +1,16 @@
 """Top of the panel: flag, names and four key numbers. Always visible."""
 from dash import html
 
-from ...formatting import NO_DATA, number, short_number, year
+from ...formatting import NO_DATA, number, short_number
+from ...metrics import METRICS
+from .parts import term
 
 
 def _key_number(label, value, when=''):
     return html.Div(
         [
             html.Div(value, className='key-value is-missing' if value == NO_DATA else 'key-value'),
-            html.Div(label, className='key-label'),
+            html.Div(term(label), className='key-label'),
             html.Div(when, className='key-year'),
         ],
         className='key-number',
@@ -24,9 +26,9 @@ def panel_header(country):
     ]
     numbers = [
         _key_number('Population', short_number(country['population'])),
-        _key_number('GDP per person', number(country['gdp_per_capita_ppp'], prefix='$'), year(country['gdp_per_capita_ppp_year'])),
-        _key_number('HDI', number(country['hdi'], 3), year(country['hdi_year'])),
-        _key_number('Happiness', number(country['happiness_score'], 1), year(country['happiness_score_year'])),
+        _key_number('GDP per person', number(country['gdp_per_capita_ppp'], prefix='$'), METRICS['gdp_per_capita_ppp'].year(country)),
+        _key_number('HDI', number(country['hdi'], 3), METRICS['hdi'].year(country)),
+        _key_number('Happiness', number(country['happiness_score'], 1), METRICS['happiness_score'].year(country)),
     ]
     return html.Div(
         [

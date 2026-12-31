@@ -1,6 +1,24 @@
-"""Search box with a match count and a clear button. assets/search.css styles it."""
+"""Search box with a match count, a clear button and suggestions. assets/search.css styles it."""
 import dash_bootstrap_components as dbc
 from dash import html
+
+from ..links import slug
+
+
+def suggestion(country):
+    """One line in the list under the search box. assets/suggestions.js handles picking it."""
+    name, flag = country['common_name'], country['flag_url']
+    return html.Div(
+        [
+            html.Img(src=flag, alt='', className='suggestion-flag') if flag else html.Span(className='suggestion-flag'),
+            html.Span(name, className='suggestion-name'),
+            html.Span(country['subregion'], className='suggestion-region'),
+        ],
+        id=f'suggestion-{slug(name)}',
+        role='option',
+        className='suggestion',
+        **{'data-name': name},
+    )
 
 
 def search_bar():
@@ -17,6 +35,7 @@ def search_bar():
             ),
             html.Div(id='search-status', className='search-status', role='status'),
             html.Button('×', id='search-clear', className='search-clear', type='button', **{'aria-label': 'Clear search'}),
+            html.Div(id='suggestions', className='suggestions', role='listbox', **{'aria-label': 'Matching countries'}),
         ],
         className='search-bar',
     )
