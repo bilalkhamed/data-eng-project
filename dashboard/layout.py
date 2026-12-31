@@ -1,6 +1,7 @@
 """Puts the page together from its components."""
 from dash import dcc, html
 
+from .components.charts_page import charts_page
 from .components.country_panel import country_panel
 from .components.header import header
 from .components.legend import legend
@@ -19,6 +20,7 @@ def page_layout():
             dcc.Store(id='picked-suggestion'),  # the country picked in the list under the search box
             dcc.Store(id='filtered-countries'),  # names that match the filters, or None without filters
             world_map(),
+            charts_page(),
             header(),
             map_controls(),
             legend(),

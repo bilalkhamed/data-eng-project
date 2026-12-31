@@ -2,16 +2,22 @@
 from dash import ALL, ClientsideFunction, Input, Output, State, ctx, no_update
 from dash.exceptions import PreventUpdate
 
+from ..components.charts import CHARTS
 from ..components.country_panel import TABS, compare_view, panel_header
 from ..data import get_country
 from ..links import country_from_url, slug
 
 
+# Everything that can be clicked to choose a country.
+CLICKABLE = ['world-map', *(chart.id for chart in CHARTS)]
+
+
 def _chosen_name(clicked, only_match, picked, query_string):
     """The country the user just picked, or None if this was not a pick."""
     source = ctx.triggered_id
-    if source == 'world-map':
-        return clicked and clicked['points'][0]['customdata'][0]
+    if source in CLICKABLE:
+        points = clicked[CLICKABLE.index(source)]
+        return points and points['points'][0]['customdata'][0]
     if source == 'single-match':
         return only_match
     if source == 'picked-suggestion':
@@ -36,8 +42,8 @@ def _for_browser(name, from_map=False):
 def register(app):
     @app.callback(
         Output('selected-country', 'data'),
-        Output('world-map', 'clickData'),
-        Input('world-map', 'clickData'),
+        *[Output(graph, 'clickData') for graph in CLICKABLE],
+        *[Input(graph, 'clickData') for graph in CLICKABLE],
         Input('single-match', 'data'),
         Input('picked-suggestion', 'data'),
         Input({'type': 'country-link', 'place': ALL, 'name': ALL}, 'n_clicks'),
@@ -45,14 +51,16 @@ def register(app):
         Input('url', 'search'),
         State('selected-country', 'data'),
     )
-    def select_country(clicked, only_match, picked, _links, _close, query_string, current):
+    def select_country(*values):
+        clicked = values[:len(CLICKABLE)]
+        only_match, picked, _links, _close, query_string, current = values[len(CLICKABLE):]
         if ctx.triggered_id == 'panel-close':
-            return None, no_update
+            return None, *[no_update for _ in CLICKABLE]
         name = _chosen_name(clicked, only_match, picked, query_string)
         if not name or (current and current['name'] == name):
             raise PreventUpdate
         # Forget the click, so the same country can be clicked again.
-        return _for_browser(name, from_map=ctx.triggered_id == 'world-map'), None
+        return _for_browser(name, from_map=ctx.triggered_id == 'world-map'), *[None for _ in CLICKABLE]
 
     @app.callback(
         Output('compare-with', 'data'),

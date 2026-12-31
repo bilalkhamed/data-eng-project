@@ -52,7 +52,7 @@ def filters():
                         className='filter-field',
                         hidden=True,
                     ),
-                    html.Div('To filter by a value, choose a metric in "Color by".', id='filter-range-hint', className='filter-hint'),
+                    html.Div('To filter by a value, choose a metric in the menu next to Filters.', id='filter-range-hint', className='filter-hint'),
                     html.Div(
                         [
                             html.Span(id='filter-status', className='filter-status', role='status'),

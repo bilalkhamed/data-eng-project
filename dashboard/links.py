@@ -1,6 +1,7 @@
 """Links to what is on screen, such as /?country=jordan&metric=hdi.
 
 compare adds a second country: /?country=iraq&compare=jordan.
+view=charts opens the charts: /?view=charts&metric=gini.
 """
 from urllib.parse import parse_qs
 
@@ -29,3 +30,7 @@ def metric_from_url(query_string):
     """'?metric=hdi' -> 'hdi', or None when there is no such metric."""
     column = _parameter(query_string, 'metric')
     return column if column in METRICS else None
+
+
+def shows_charts(query_string):
+    return _parameter(query_string, 'view') == 'charts'
