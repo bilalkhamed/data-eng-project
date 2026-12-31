@@ -139,6 +139,56 @@
     gap: 0.4rem 1rem;
 }
 
+.chart-controls {
+    margin-left: auto;
+}
+
+/* In a narrow card the title and the download button share a row, and the menus go below */
+.chart-card {
+    container-type: inline-size;
+}
+
+@container (max-width: 1000px) {
+    .chart-title {
+        flex: 1;
+    }
+
+    .chart-controls {
+        order: 1;
+        flex-basis: 100%;
+        margin-left: 0;
+    }
+}
+
+.export-button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+}
+
+.export-button .control-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.export-button:hover {
+    border-color: var(--gold);
+}
+
+.export-button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 1px;
+}
+
+.export-button:disabled {
+    opacity: 0.5;
+}
+
 .chart-menu-field {
     display: flex;
     align-items: center;
@@ -215,6 +265,17 @@
     min-height: 600px;
 }
 
+.card-correlations .chart,
+.card-histogram .chart {
+    height: 460px;
+    min-height: 460px;
+}
+
+.chart-note.chart-hint {
+    margin-top: 0.2rem;
+    font-weight: 600;
+}
+
 .chart-note {
     margin: 0.5rem 0 0;
     color: var(--text-muted);
@@ -223,8 +284,13 @@
 }
 
 /* Page colors inside the charts, so they change together with the theme */
-.chart .main-svg text {
+.chart .main-svg text:not(.heatmap-label text, .heatmap-label) {
     fill: var(--text) !important;
+}
+
+/* Plotly picks white or gray for the numbers in a heatmap. The gray is too weak. */
+.chart .heatmap-label text[style*='fill: rgb(68, 68, 68)'] {
+    fill: #10201a !important;
 }
 
 .chart .gridlayer path {
@@ -238,7 +304,8 @@
     stroke-width: 4px;
 }
 
-.chart .barlayer .point path,
+.card-correlations .chart .nsewdrag,
+.card-bars .chart .barlayer .point path,
 .chart .scatterlayer .point {
     cursor: pointer;
 }
@@ -252,6 +319,16 @@
     .card-bars {
         grid-row: 1 / 3;
         grid-column: 2;
+    }
+
+    .card-histogram {
+        grid-row: 3;
+        grid-column: 2;
+    }
+
+    .card-correlations {
+        grid-row: 3;
+        grid-column: 1;
     }
 }
 

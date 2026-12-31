@@ -9,7 +9,7 @@
     async function markOnMap(id, country) {
         const hasShape = country && (await window.worldMap.shapes).has(country.name);
         // Countries without a shape are dots, so mark the dot instead.
-        window.mapMarks.set(id, hasShape ? { name: country.name } : country);
+        window.mapMarks.set(id, hasShape ? { name: country.name, center: [country.lon, country.lat] } : country);
     }
 
     window.dash_clientside = window.dash_clientside || {};

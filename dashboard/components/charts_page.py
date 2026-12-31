@@ -41,12 +41,25 @@ def _control(control):
     )
 
 
+def _export_button(chart):
+    """assets/export.js and export_chart.js make the image."""
+    label = 'Download this chart as an image'
+    return html.Button(
+        html.Span(className='control-icon icon-download'), type='button', className='export-button', title=label,
+        **{'aria-label': label, 'data-export': f'chart:{chart.id}'},
+    )
+
+
 def _card(chart):
     controls = [_control(control) for control in chart.controls()]
     return html.Section(
         [
             html.Div(
-                [html.H2(id=f'{chart.id}-title', className='chart-title'), html.Div(controls, className='chart-controls') if controls else None],
+                [
+                    html.H2(id=f'{chart.id}-title', className='chart-title'),
+                    html.Div(controls, className='chart-controls') if controls else None,
+                    _export_button(chart),
+                ],
                 className='chart-top',
             ),
             dcc.Graph(
@@ -54,6 +67,7 @@ def _card(chart):
                 config={'displayModeBar': False}, className='chart',
             ),
             html.P(id=f'{chart.id}-note', className='chart-note'),
+            html.P(chart.hint, className='chart-note chart-hint') if chart.hint else None,
         ],
         className=f'chart-card card-{chart.name}',
         **{'aria-labelledby': f'{chart.id}-title'},

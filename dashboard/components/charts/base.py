@@ -37,6 +37,9 @@ class Chart:
     name: str
     build: Callable
     controls: Callable = list
+    picks_country: bool = True  # each mark is one country, and clicking it opens the side panel
+    on_hover: tuple = ('tooltip', 'show')  # function in assets that gets the mark under the mouse
+    hint: str = ''  # shown under the chart, but not on a downloaded image
 
     @property
     def id(self):
@@ -131,10 +134,14 @@ def see_through(color, opacity):
     return f'rgba({red},{green},{blue},{opacity})'
 
 
-def figure(traces, margin=None, **layout):
-    """Text and grid colors come from assets/charts.css, so they change together with the page."""
+def figure(traces, margin=None, export_title=None, export_height=480, **layout):
+    """Text and grid colors come from assets/charts.css, so they change together with the page.
+
+    assets/export.js reads the title and height for a downloaded image.
+    """
     return go.Figure(traces, go.Layout(
         template='none',
+        meta=dict(title=export_title, height=export_height),
         margin=dict(l=8, r=8, t=8, b=8) | (margin or {}),
         paper_bgcolor='rgba(0,0,0,0)',
         plot_bgcolor='rgba(0,0,0,0)',

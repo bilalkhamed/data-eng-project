@@ -1,4 +1,4 @@
-"""Zoom in, zoom out and reset buttons in the corner of the map."""
+"""Zoom, reset and download buttons in the corner of the map."""
 from dash import html
 
 # (button id, screen reader name, icon class in assets/controls.css)
@@ -10,6 +10,7 @@ BUTTONS = [
 
 
 def map_controls():
+    download = 'Download the map as an image'
     return html.Div(
         [
             html.Button(
@@ -21,6 +22,11 @@ def map_controls():
                 **{'aria-label': label},
             )
             for button_id, label, icon in BUTTONS
+        ] + [
+            html.Button(  # assets/export_map.js makes the image
+                html.Span(className='control-icon icon-download'), title=download, type='button', className='control-button',
+                **{'aria-label': download, 'data-export': 'map'},
+            ),
         ],
         className='map-controls',
     )

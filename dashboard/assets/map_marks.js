@@ -61,12 +61,13 @@
 
     window.mapMarks = {
         // country is { name, lat, lon }, or null to remove the mark. lat and lon
-        // are only needed when the country has a dot.
+        // are only needed when the country has a dot, and center is for its name in shown().
         async set(id, country) {
             marks[id].wanted = country?.name;
             await window.worldMap.ready;
             const shape = (await window.worldMap.shapes).get(country?.name);
             if (marks[id].wanted !== country?.name) return; // changed again meanwhile
+            marks[id].center = country?.center ?? [country?.lon, country?.lat];
             marks[id].features = shape ? [shape] : [];
             if (country && country.lon !== undefined) {
                 marks[id].features.push({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [country.lon, country.lat] } });
@@ -76,6 +77,16 @@
         setOutlineOnly(value) {
             outlineOnly = value;
             this.redraw();
+        },
+        // For a downloaded image: the selected country and the one it is compared with.
+        shown() {
+            const css = getComputedStyle(document.documentElement);
+            return ['first', 'selected'].filter((id) => marks[id].features.length).map((id) => ({
+                name: marks[id].wanted,
+                features: marks[id].features,
+                center: marks[id].center,
+                color: css.getPropertyValue(`${marks[id].color}-${outlineOnly ? 'fill' : 'outline'}`).trim(),
+            }));
         },
         redraw() {
             Object.keys(marks).filter((id) => marks[id].features.length).forEach(draw);

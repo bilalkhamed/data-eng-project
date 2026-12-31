@@ -2,6 +2,7 @@
 from dash import Input, Output, State, ctx, no_update
 
 from ..filters import FULL_RANGE, filter_countries, subregions_of
+from ..groups import GROUPS
 from ..heat import scale_of, value_at
 from ..metrics import METRICS
 
@@ -16,6 +17,12 @@ def _range_text(metric, value_range):
     if value_range[1] == 100 and scale.above:
         high = f'≥ {high}'
     return f'{low} to {high}'
+
+
+def _summary(regions, subregions, groups, range_text):
+    """The filters in words, such as "Asia · EU or NATO"."""
+    choices = [regions, subregions, [GROUPS[group] for group in groups or []], [range_text] if range_text else []]
+    return ' · '.join(' or '.join(chosen) for chosen in choices if chosen)
 
 
 def register(app):
@@ -59,6 +66,7 @@ def register(app):
         Output('filter-status', 'children'),
         Output('filter-count', 'children'),
         Output('filter-range-text', 'children'),
+        Output('filter-summary', 'children'),
         Input('filter-region', 'value'),
         Input('filter-subregion', 'value'),
         Input('filter-group', 'value'),
@@ -76,4 +84,6 @@ def register(app):
         else:
             status = '1 country matches' if len(names) == 1 else f'{len(names)} countries match'
         changed = names if names != current or ctx.triggered_id is None else no_update
-        return changed, status, count, _range_text(metric, value_range) if metric else ''
+        range_text = _range_text(metric, value_range) if metric else ''
+        used_range = f'{metric.label} {range_text}' if metric and value_range != FULL_RANGE else ''
+        return changed, status, count, range_text, _summary(regions, subregions, groups, used_range)

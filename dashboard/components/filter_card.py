@@ -53,6 +53,7 @@ def filters():
                         hidden=True,
                     ),
                     html.Div('To filter by a value, choose a metric in the menu next to Filters.', id='filter-range-hint', className='filter-hint'),
+                    html.Div(id='filter-summary', hidden=True),  # for downloaded charts
                     html.Div(
                         [
                             html.Span(id='filter-status', className='filter-status', role='status'),

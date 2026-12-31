@@ -36,6 +36,7 @@
     window.worldMap.ready.then((map) => {
         const limitZoom = () => map.setMinZoom(Math.max(0, Math.log2(map.getContainer().clientWidth / TILE_SIZE)));
         limitZoom();
+        window.worldMap.startZoom = map.getZoom();
         map.setMaxBounds(null);
         window.addEventListener('resize', limitZoom);
     });

@@ -71,6 +71,7 @@ def build(selection):
             for y, heading in headings
         ],
         barcornerradius=4,
+        export_height=60 + 26 * place,
         margin=dict(r=room),
     )
     return title, chart, f'Ranked among {count(ranked)}. {left_out}'

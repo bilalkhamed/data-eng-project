@@ -9,7 +9,7 @@ from ..links import country_from_url, slug
 
 
 # Everything that can be clicked to choose a country.
-CLICKABLE = ['world-map', *(chart.id for chart in CHARTS)]
+CLICKABLE = ['world-map', *(chart.id for chart in CHARTS if chart.picks_country)]
 
 
 def _chosen_name(clicked, only_match, picked, query_string):

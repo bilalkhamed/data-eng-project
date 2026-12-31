@@ -42,7 +42,7 @@ def _register_chart(app, chart):
         return chart.build(_selection(filtered, query, column, dark_mode, selected), *choices)
 
     app.clientside_callback(
-        ClientsideFunction(namespace='tooltip', function_name='show'),
+        ClientsideFunction(*chart.on_hover),
         Input(chart.id, 'hoverData'),
     )
 
@@ -60,6 +60,15 @@ def register(app):
     def follow_metric(column, y):
         """X follows the metric menu and Y stays. A metric against itself would only be a straight line."""
         return column if column in METRICS and column != y else no_update
+
+    app.clientside_callback(
+        ClientsideFunction(namespace='correlations', function_name='openPair'),
+        Output('scatter-x', 'value', allow_duplicate=True),
+        Output('scatter-y', 'value', allow_duplicate=True),
+        Output('chart-correlations', 'clickData'),
+        Input('chart-correlations', 'clickData'),
+        prevent_initial_call=True,
+    )
 
     @app.callback(
         Output('view', 'value'),

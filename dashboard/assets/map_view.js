@@ -83,6 +83,8 @@
     }
 
     window.mapView = {
+        panelSpace,
+
         // Fly to a country, or to the two being compared, unless the user clicked it
         // on the map and can still see it.
         goTo(country, other) {

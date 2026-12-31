@@ -38,3 +38,10 @@ REGION_COLORS = {
 }
 # Ring around the countries that were searched for or selected.
 RING_COLORS = {'light': '#1f2a24', 'dark': '#f0cf7a'}
+
+# Correlations from -1 to 1. Brown and blue stay distinct for colorblind readers,
+# and no correlation is close to the color of the card.
+CORRELATION_COLORS = {
+    'light': ['#8a5a14', '#d3a557', '#efe8da', '#7dadd2', '#1f5682'],
+    'dark': ['#e6b65e', '#8c6b30', '#28423a', '#40729a', '#8fc6ef'],
+}

@@ -92,6 +92,7 @@ def build(selection, x, y, with_trend=False):
         [*(_trend_traces(selection, trend) if trend else []), dots, rings(selection, marked[x].tolist(), marked[y].tolist(), marked['common_name'].tolist(), 16)],
         xaxis=metric_axis(x, title=dict(text=axis_title(x), standoff=20), ticklabelstandoff=8, automargin=True),
         yaxis=metric_axis(y, title=dict(text=axis_title(y), standoff=20), ticklabelstandoff=8, automargin=True),
+        export_title=f'{METRICS[y].label} and {METRICS[x].label}',
         annotations=[_trend_label(trend, METRICS[y])] if trend else [],
         uirevision=f'{x} {y}',  # keep the zoom until another metric is chosen
     )
