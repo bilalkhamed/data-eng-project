@@ -1,0 +1,170 @@
+/* The model page, and the card on the charts page that leads to it */
+#model-page {
+    --header-space: 5rem;
+}
+
+[data-view='model'] :is(.search-bar, .map-tools) {
+    display: none;
+}
+
+[data-view='model'] .header {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+[data-view='model'] .theme-toggle {
+    margin-left: auto;
+}
+
+.model-intro {
+    padding: 0.4rem 0.3rem 1.2rem;
+}
+
+.model-title {
+    margin: 0;
+    color: var(--title);
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.model-text {
+    max-width: 75ch;
+    margin: 0.2rem 0 1rem;
+    font-size: 0.9rem;
+}
+
+.model-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem 2.5rem;
+    margin: 0;
+}
+
+.model-fact {
+    max-width: 260px;
+    padding-left: 0.8rem;
+    border-left: 2px solid var(--gold);
+}
+
+.model-fact dt {
+    color: var(--title);
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.model-fact dd {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.model-link {
+    padding: 0.45rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.model-link:hover {
+    background: color-mix(in srgb, var(--gold) 15%, var(--surface));
+}
+
+.model-link:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+.model-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+}
+
+@container (min-width: 950px) {
+    .model-grid {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+}
+
+.card-model-scores .chart {
+    height: 250px;
+    min-height: 250px;
+}
+
+.card-predictions .chart,
+.card-coefficients .chart {
+    height: 460px;
+    min-height: 460px;
+}
+
+.model-table {
+    width: 100%;
+    margin: 0.8rem 0 auto;
+    font-size: 0.82rem;
+}
+
+.model-table :is(th, td) {
+    padding: 0.55rem 0.5rem;
+    border-bottom: 1px solid var(--line);
+    font-weight: 400;
+}
+
+.model-table :is(td, thead th:not(:first-child)) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.model-table thead th {
+    color: var(--text-muted);
+}
+
+.model-table .is-winner > * {
+    background: color-mix(in srgb, var(--gold) 15%, transparent);
+    font-weight: 600;
+}
+
+/* On the charts page */
+.model-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem 2rem;
+    margin-top: 1rem;
+    padding: 1.1rem 1.3rem;
+    background: var(--surface);
+    border: 1px solid var(--gold);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.model-banner p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+@media (max-width: 800px) {
+    #model-page {
+        --header-space: 8.75rem; /* two rows */
+    }
+
+    [data-view='model'] .view-switch {
+        order: 1;
+    }
+
+    [data-view='model'] .header-title {
+        margin-right: auto;
+    }
+
+    .model-table :is(th, td) {
+        padding: 0.5rem 0.25rem;
+    }
+}

@@ -8,7 +8,7 @@ from .charts import CHARTS
 from .charts.base import Switch, empty_figure
 
 
-def _region_legend():
+def region_legend():
     """One legend for all the charts, because a region has the same color in each of them."""
     return html.Div(
         [
@@ -50,7 +50,7 @@ def _export_button(chart):
     )
 
 
-def _card(chart):
+def chart_card(chart):
     controls = [_control(control) for control in chart.controls()]
     return html.Section(
         [
@@ -74,9 +74,22 @@ def _card(chart):
     )
 
 
+def _model_banner():
+    return html.Div(
+        [
+            html.Div([
+                html.H2('Can we predict happiness?', className='chart-title'),
+                html.P('See how well a model guesses the happiness score of each country, and what it looks at.'),
+            ]),
+            html.Button('Open the model →', id='model-open', type='button', className='model-link'),
+        ],
+        className='model-banner',
+    )
+
+
 def charts_page():
     return html.Main(
-        [_region_legend(), html.Div([_card(chart) for chart in CHARTS], className='chart-grid')],
+        [region_legend(), html.Div([chart_card(chart) for chart in CHARTS], className='chart-grid'), _model_banner()],
         id='charts-page',
         className='charts-page',
     )

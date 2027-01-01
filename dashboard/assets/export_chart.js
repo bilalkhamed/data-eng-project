@@ -19,7 +19,7 @@
         const theme = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'dark' : 'light';
         let x = PADDING;
         measure.font = `500 12px ${SANS}`;
-        return [...document.querySelectorAll('.region-name')].filter((item) => shown.has(item.textContent)).map((item) => {
+        return [...document.querySelector('.region-legend').querySelectorAll('.region-name')].filter((item) => shown.has(item.textContent)).map((item) => {
             const dot = getComputedStyle(item.querySelector(`.only-${theme}`)).backgroundColor;
             const entry = `<circle cx="${x + 5}" cy="${y - 4}" r="5" fill="${dot}"/>${text(item.textContent, x + 16, y, { weight: 500 })}`;
             x += 16 + measure.measureText(item.textContent).width + 20;
@@ -30,7 +30,8 @@
     window.exportImage.sources.chart = async (id) => {
         const plot = document.querySelector(`#${id} .js-plotly-plot`);
         const { title, height } = plot.layout.meta;
-        const filters = window.exportImage.filters();
+        // The filters do not change the model page.
+        const filters = document.documentElement.dataset.view === 'charts' ? window.exportImage.filters() : '';
         const svg = await plotSvg(plot, height);
         return {
             title: title ?? document.getElementById(`${id}-title`).textContent,

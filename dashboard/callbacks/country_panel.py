@@ -2,14 +2,14 @@
 from dash import ALL, ClientsideFunction, Input, Output, State, ctx, no_update
 from dash.exceptions import PreventUpdate
 
-from ..components.charts import CHARTS
+from ..components.charts import CHARTS, MODEL_CHARTS
 from ..components.country_panel import TABS, compare_view, panel_header
 from ..data import get_country
 from ..links import country_from_url, slug
 
 
 # Everything that can be clicked to choose a country.
-CLICKABLE = ['world-map', *(chart.id for chart in CHARTS if chart.picks_country)]
+CLICKABLE = ['world-map', *(chart.id for chart in CHARTS + MODEL_CHARTS if chart.picks_country)]
 
 
 def _chosen_name(clicked, only_match, picked, query_string):

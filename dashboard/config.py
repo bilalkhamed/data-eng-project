@@ -3,6 +3,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 COUNTRIES_CSV = ROOT / 'data' / 'engineered-data.csv'
+MODEL_FILE = ROOT / 'data' / 'happiness-model.json'
 SHAPES_FILE = Path(__file__).parent / 'assets' / 'countries.geojson'
 
 APP_TITLE = 'Countries of the World'
