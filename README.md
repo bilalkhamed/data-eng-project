@@ -28,6 +28,7 @@ report.pdf          final report
 | 5 | `05-data-enrichment.ipynb` | `cleaned-data.csv` + OWID | `data/enriched-data.csv` |
 | 6 | `06-data-visualization.ipynb` | `enriched-data.csv` | `reports/figures/q*.png` |
 | 7 | `07-feature-engineering.ipynb` | `enriched-data.csv` | `data/engineered-data.csv` |
+| 8 | `08-happiness-model.ipynb` | `engineered-data.csv` | model comparison and coefficients |
 
 ## How to run
 
@@ -37,7 +38,7 @@ cp .env.example .env        # then put your REST Countries API key in .env
 jupyter notebook            # run the notebooks in notebooks/ in the order above
 ```
 
-Only step 1 needs the API key. The raw data is already in `data/raw/`, so steps 2-7 run offline. The enrichment notebook uses the saved OWID snapshot unless you set `REFRESH = True`.
+Only step 1 needs the API key. The raw data is already in `data/raw/`, so steps 2-8 run offline. The enrichment notebook uses the saved OWID snapshot unless you set `REFRESH = True`.
 
 To start the dashboard, run this from the repository root and open http://127.0.0.1:8050:
 

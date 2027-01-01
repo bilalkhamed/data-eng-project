@@ -6,6 +6,7 @@ python-dotenv>=1.0
 matplotlib>=3.8
 seaborn>=0.13
 geopandas>=1.0
+scikit-learn>=1.4  # first version with root_mean_squared_error
 jupyter
 
 # report (reports/build_report.py)
