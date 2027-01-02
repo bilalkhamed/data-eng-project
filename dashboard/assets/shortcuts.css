@@ -1,0 +1,91 @@
+/* Help menu with the keyboard shortcuts */
+
+/* Touch screens have no keyboard */
+@media (hover: none) {
+    .search-bar .search-hint,
+    .map-controls .control-help {
+        display: none;
+    }
+}
+
+.shortcuts {
+    width: min(420px, calc(100vw - 2rem));
+    padding: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    color: var(--text);
+    font-size: 0.88rem;
+}
+
+.shortcuts::backdrop {
+    background: rgb(0 0 0 / 35%);
+}
+
+.shortcuts-content {
+    padding: 1rem 1.3rem 0.6rem;
+}
+
+.shortcuts-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-right: -0.5rem;
+}
+
+.shortcuts-title {
+    margin: 0;
+    color: var(--title);
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.shortcuts dl {
+    margin: 0.4rem 0 0;
+}
+
+.shortcut {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0;
+}
+
+.shortcut + .shortcut {
+    border-top: 1px solid var(--line);
+}
+
+.shortcut dt {
+    font-weight: 400;
+}
+
+.shortcut dd {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.3rem;
+    margin: 0;
+}
+
+:is(.shortcut, .search-hint) kbd {
+    min-width: 1.7rem;
+    padding: 0.2rem 0.45rem;
+    background: color-mix(in srgb, var(--gold) 12%, transparent);
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    color: var(--title);
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.shortcut-or {
+    margin: 0 0.15rem;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+}

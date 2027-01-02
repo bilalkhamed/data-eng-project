@@ -3,6 +3,7 @@ import dash_bootstrap_components as dbc
 from dash import html
 
 from ..links import slug
+from .shortcuts import modifier_key
 
 
 def suggestion(country):
@@ -33,6 +34,7 @@ def search_bar():
                 autocomplete='off',
                 class_name='search-input',
             ),
+            html.Span([html.Kbd(modifier_key()), html.Kbd('K')], className='search-hint', **{'aria-hidden': 'true'}),
             html.Div(id='search-status', className='search-status', role='status'),
             html.Button('×', id='search-clear', className='search-clear', type='button', **{'aria-label': 'Clear search'}),
             html.Div(id='suggestions', className='suggestions', role='listbox', **{'aria-label': 'Matching countries'}),

@@ -71,12 +71,30 @@
     display: none;
 }
 
+/* The shortcut, until the box is used. It lies over the box, so a click on it is a click in the box. */
+.search-hint {
+    position: absolute;
+    right: 1rem;
+    display: flex;
+    gap: 0.25rem;
+    pointer-events: none;
+}
+
+.search-input:focus ~ .search-hint,
+.search-input:not(:placeholder-shown) ~ .search-hint {
+    display: none;
+}
+
 /* In a narrow search box, the text needs the room. Screen readers still read the count. */
 .search-bar {
     container-type: inline-size;
 }
 
 @container (max-width: 330px) {
+    .search-hint {
+        display: none;
+    }
+
     .search-status {
         position: absolute;
         overflow: hidden;

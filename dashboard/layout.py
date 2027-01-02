@@ -7,6 +7,7 @@ from .components.header import header
 from .components.legend import legend
 from .components.map_controls import map_controls
 from .components.model_page import model_page
+from .components.shortcuts import shortcuts_help
 from .components.tooltip import country_tooltip
 from .components.world_map import world_map
 
@@ -28,6 +29,7 @@ def page_layout():
             legend(),
             country_panel(),
             country_tooltip(),
+            shortcuts_help(),
         ],
         className='page',
     )

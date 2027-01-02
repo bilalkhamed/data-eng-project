@@ -1,4 +1,4 @@
-"""Zoom, reset and download buttons in the corner of the map."""
+"""Zoom, reset, download and help buttons in the corner of the map."""
 from dash import html
 
 # (button id, screen reader name, icon class in assets/controls.css)
@@ -26,6 +26,10 @@ def map_controls():
             html.Button(  # assets/export_map.js makes the image
                 html.Span(className='control-icon icon-download'), title=download, type='button', className='control-button',
                 **{'aria-label': download, 'data-export': 'map'},
+            ),
+            html.Button(  # assets/shortcuts.js opens the help
+                '?', id='shortcuts-open', title='Keyboard shortcuts', type='button', className='control-button control-help',
+                **{'aria-label': 'Keyboard shortcuts', 'aria-haspopup': 'dialog'},
             ),
         ],
         className='map-controls',
