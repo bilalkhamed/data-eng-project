@@ -130,6 +130,126 @@
     font-weight: 600;
 }
 
+/* Sliders */
+.slider-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem 2.5rem;
+    margin-top: 0.6rem;
+}
+
+.slider-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 0.9rem 2.2rem;
+}
+
+.slider-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.85rem;
+}
+
+.slider-value {
+    color: var(--title);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.slider-reset {
+    padding: 0.25rem 0.9rem;
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    color: var(--text);
+    font-weight: 500;
+}
+
+.slider-reset:hover {
+    border-color: var(--gold);
+}
+
+.slider-reset:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 1px;
+}
+
+.slider-start .chart-menu.form-select {
+    max-width: 190px;
+    text-overflow: ellipsis;
+}
+
+.slider-start {
+    flex-wrap: wrap;
+}
+
+.slider-start .chart-menu-label {
+    white-space: nowrap;
+}
+
+/* In one column the score stays in sight above the sliders */
+.model-result {
+    position: sticky;
+    top: 0.5rem;
+    z-index: 2;
+    order: -1;
+    align-self: start;
+    background: var(--surface);
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+}
+
+.result-label {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.result-score {
+    color: var(--title);
+    font-family: var(--serif);
+    font-size: 3.2rem;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.result-bar {
+    height: 10px;
+    margin-top: 0.4rem;
+    overflow: hidden;
+    background: var(--line);
+    border-radius: 5px;
+}
+
+.result-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 5px;
+}
+
+.result-ends {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+}
+
+.result-text {
+    margin: 0.5rem 0 0;
+    font-size: 0.82rem;
+}
+
+@container (min-width: 760px) {
+    .slider-layout {
+        grid-template-columns: minmax(0, 1fr) 280px;
+    }
+
+    .model-result {
+        order: 0;
+    }
+}
+
 /* On the charts page */
 .model-banner {
     display: flex;

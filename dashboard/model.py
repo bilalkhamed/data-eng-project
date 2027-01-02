@@ -32,6 +32,8 @@ SCORES = [  # from the best model to the worst
     for row in _results['models']
 ]
 WINNER = next(score for score in SCORES if score.is_winner)
+INTERCEPT = _results['intercept']
 # Points of happiness per standard deviation of a feature, from the highest to the lowest.
-COEFFICIENTS = {FEATURE_LABELS[feature]: value for feature, value in _results['coefficients'].items()}
+COEFFICIENTS = _results['coefficients']
+SCALE = _results['scale']  # min, median, max, mean and std of every feature
 PREDICTED = _results['predictions']  # the winner's prediction by country name

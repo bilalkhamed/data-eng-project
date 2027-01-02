@@ -4,6 +4,7 @@ from dash import html
 from ..model import PREDICTED, SCORES, WINNER
 from .charts import MODEL_CHARTS
 from .charts_page import chart_card, region_legend
+from .model_sliders import model_sliders
 
 
 def _fact(value, meaning):
@@ -66,6 +67,7 @@ def model_page():
             html.Div([scores, _score_table()], className='model-grid'),
             region_legend(),
             html.Div([predictions, coefficients], className='model-grid'),
+            model_sliders(),
         ],
         id='model-page',
         className='charts-page',

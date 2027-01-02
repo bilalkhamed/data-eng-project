@@ -32,14 +32,66 @@
       "RMSE": 1.1732
     }
   ],
+  "intercept": 5.577936075949365,
   "coefficients": {
-    "log_gdp_per_capita": 0.5583,
-    "internet_users_pct": 0.2713,
-    "life_expectancy": 0.1572,
-    "urban_population_pct": -0.0008,
-    "num_borders": -0.0355,
-    "num_languages": -0.1037,
-    "log_population_density": -0.1493
+    "log_gdp_per_capita": 0.5583446666761993,
+    "internet_users_pct": 0.2712937637162602,
+    "life_expectancy": 0.15718016695518405,
+    "urban_population_pct": -0.0008455608873114523,
+    "num_borders": -0.035531517108093,
+    "num_languages": -0.10367262048720767,
+    "log_population_density": -0.1492500122569936
+  },
+  "scale": {
+    "log_gdp_per_capita": {
+      "min": 3.027966153544337,
+      "median": 4.2424147575021145,
+      "max": 5.1448624274477925,
+      "mean": 4.199484485763944,
+      "std": 0.5069680219429221
+    },
+    "life_expectancy": {
+      "min": 54.4623,
+      "median": 74.6303,
+      "max": 85.5106,
+      "mean": 73.64073481012657,
+      "std": 7.340707084823686
+    },
+    "internet_users_pct": {
+      "min": 8.596,
+      "median": 83.37737,
+      "max": 100.0,
+      "mean": 71.69462862025317,
+      "std": 26.31111234541395
+    },
+    "urban_population_pct": {
+      "min": 17.594986,
+      "median": 63.9695315,
+      "max": 100.0,
+      "mean": 63.21405198101267,
+      "std": 20.902093257296592
+    },
+    "log_population_density": {
+      "min": 0.36096262499019016,
+      "median": 1.9128573095228039,
+      "max": 3.941728336737366,
+      "mean": 1.8975683676802884,
+      "std": 0.6180698298531276
+    },
+    "num_languages": {
+      "min": 1.0,
+      "median": 1.0,
+      "max": 15.0,
+      "mean": 1.759493670886076,
+      "std": 1.662811328979547
+    },
+    "num_borders": {
+      "min": 0.0,
+      "median": 4.0,
+      "max": 16.0,
+      "mean": 3.810126582278481,
+      "std": 2.6027052594408824
+    }
   },
   "predictions": {
     "Afghanistan": 3.895,

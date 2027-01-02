@@ -2,14 +2,14 @@
 import plotly.graph_objects as go
 
 from ...config import CORRELATION_COLORS
-from ...model import COEFFICIENTS
+from ...model import COEFFICIENTS, FEATURE_LABELS
 from .base import figure
 
 
 def _hover(feature, value):
     direction = 'higher' if value > 0 else 'lower'
     change = 'Almost no effect' if abs(value) < 0.01 else f'{abs(value):.2f} points {direction} when this rises by one standard deviation'
-    return [feature, '', change, False]
+    return [FEATURE_LABELS[feature], '', change, False]
 
 
 def build(selection):
@@ -17,7 +17,7 @@ def build(selection):
     values = list(COEFFICIENTS.values())
     bars = go.Bar(
         x=values,
-        y=list(COEFFICIENTS),
+        y=[FEATURE_LABELS[feature] for feature in COEFFICIENTS],
         orientation='h',
         width=0.62,
         marker_color=[ramp[-1] if value > 0 else ramp[0] for value in values],
