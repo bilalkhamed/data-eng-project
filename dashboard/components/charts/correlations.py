@@ -19,6 +19,14 @@ def _name(column):
     return SHORT_NAMES.get(column, METRICS[column].label)
 
 
+# Explains the colors, in the corner that the squares leave empty.
+COLOR_SCALE = dict(
+    x=1, xanchor='right', y=1, yanchor='top', len=0.4, thickness=12, outlinewidth=0,
+    tickvals=[-0.94, 0, 0.94], ticktext=['Negative', 'Zero', 'Positive'],  # just inside the ends of the bar
+    ticks='outside', ticklen=8, tickcolor='rgba(0,0,0,0)', tickfont_size=11,  # invisible ticks, for the space
+)
+
+
 def build(selection):
     title = 'Correlation Heatmap'
     columns = list(METRICS)
@@ -46,7 +54,7 @@ def build(selection):
     squares_trace = go.Heatmap(
         x=list(range(len(across))), y=list(range(len(down))), z=squares, customdata=hover,
         zmin=-1, zmax=1, colorscale=[[i / (len(ramp) - 1), color] for i, color in enumerate(ramp)],
-        showscale=False, xgap=2, ygap=2, texttemplate='%{z:.2f}', hoverinfo='none', hoverongaps=False,
+        colorbar=COLOR_SCALE, xgap=2, ygap=2, texttemplate='%{z:.2f}', hoverinfo='none', hoverongaps=False,
     )
     shared = dict(fixedrange=True, showgrid=False, zeroline=False, automargin=True, ticks='')
     chart = figure(

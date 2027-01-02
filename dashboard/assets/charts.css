@@ -367,3 +367,8 @@
         padding: 0.8rem;
     }
 }
+
+/* Color scale of the correlation heatmap */
+#chart-correlations .cbaxis text {
+    fill: var(--text-muted) !important; /* Plotly writes its color on the text itself */
+}
