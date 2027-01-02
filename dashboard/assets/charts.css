@@ -50,9 +50,10 @@
     outline-offset: 1px;
 }
 
-/* Only one of the two is there at a time */
-[data-view='charts'] :is(.world-map, .map-cover, .map-controls, .legend, .only-map),
-:root:not([data-view='charts']) :is(.charts-page, .only-charts) {
+/* Only one of the map, the charts and the model is there at a time */
+:is([data-view='charts'], [data-view='model']) :is(.world-map, .map-cover, .map-controls, .legend, .only-map),
+:root:not([data-view='charts']) :is(#charts-page, .only-charts),
+:root:not([data-view='model']) #model-page {
     visibility: hidden;
 }
 
@@ -60,7 +61,7 @@
     transition: background-color var(--fade), border-color var(--fade);
 }
 
-[data-view='charts'] :is(.map-controls, .legend) {
+:is([data-view='charts'], [data-view='model']) :is(.map-controls, .legend) {
     transition: none;
 }
 
@@ -365,4 +366,9 @@
     .chart-card {
         padding: 0.8rem;
     }
+}
+
+/* Color scale of the correlation heatmap */
+#chart-correlations .cbaxis text {
+    fill: var(--text-muted) !important; /* Plotly writes its color on the text itself */
 }

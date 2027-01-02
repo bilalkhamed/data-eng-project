@@ -1,9 +1,9 @@
-"""Filters button and the card it opens. assets/filters.js opens and closes it."""
+"""Filters button and the card it opens. assets/filters.js opens, closes and moves it."""
 import dash_bootstrap_components as dbc
 from dash import dcc, html
 
 from ..data import COUNTRIES
-from ..filters import FULL_RANGE, subregions_of
+from ..filters import FULL_RANGE, LANGUAGES, subregions_of
 from ..groups import GROUPS
 
 
@@ -12,6 +12,29 @@ def _chips(component_id, options):
     return dbc.Checklist(
         id=component_id, options=options, value=[], inline=True, class_name='filter-chips',
         input_class_name='btn-check', label_class_name='filter-chip',
+    )
+
+
+def _dropdown(component_id, options, placeholder):
+    return dcc.Dropdown(id=component_id, options=options, value=[], multi=True, placeholder=placeholder, className='filter-dropdown')
+
+
+def _icon_button(component_id, icon, label):
+    return html.Button(
+        html.Span(className=f'control-icon {icon}'), id=component_id, title=label, type='button',
+        className='filter-icon', **{'aria-label': label},
+    )
+
+
+def _top():
+    return html.Div(
+        [
+            html.Span('Filters', className='filter-heading'),
+            _icon_button('filter-move', 'icon-move', 'Move the filters: drag, or use the arrow keys'),
+            _icon_button('filter-close', 'icon-close', 'Close the filters'),
+        ],
+        id='filter-top',
+        className='filter-top',
     )
 
 
@@ -33,11 +56,10 @@ def filters():
             ),
             html.Div(
                 [
+                    _top(),
                     _field('Region', _chips('filter-region', regions)),
-                    _field('Subregion', dcc.Dropdown(
-                        id='filter-subregion', options=subregions_of([]), value=[], multi=True,
-                        placeholder='Any subregion', className='filter-dropdown',
-                    )),
+                    _field('Subregion', _dropdown('filter-subregion', subregions_of([]), 'Any subregion')),
+                    _field('Official languages', _dropdown('filter-language', LANGUAGES, 'Any language'), hint='any of these'),
                     _field('Groups', _chips('filter-group', [{'label': name, 'value': column} for column, name in GROUPS.items()]), hint='in any of these'),
                     html.Div(
                         [

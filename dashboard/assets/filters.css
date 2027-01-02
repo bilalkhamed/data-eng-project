@@ -23,7 +23,8 @@
 }
 
 .filter-button:focus-visible,
-.filter-clear:focus-visible {
+.filter-clear:focus-visible,
+.filter-icon:focus-visible {
     outline: 2px solid var(--gold);
     outline-offset: 1px;
 }
@@ -59,6 +60,56 @@
 
 .filter-card.open {
     display: block;
+}
+
+/* No transition on the position, so the card follows the mouse */
+.filters .filter-card {
+    transition: background-color var(--fade), border-color var(--fade), color var(--fade);
+}
+
+.filter-top {
+    position: sticky; /* stays in reach while the card scrolls */
+    top: -1.1rem;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin: -1.1rem -1.2rem 0.6rem;
+    padding: 0.5rem 0.7rem 0.5rem 1.2rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    cursor: move;
+    touch-action: none; /* dragging moves the card, not the page */
+    user-select: none;
+}
+
+.filter-heading {
+    flex: 1;
+    font-weight: 600;
+}
+
+.filter-icon {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 50%;
+}
+
+.filter-icon .control-icon {
+    width: 17px;
+    height: 17px;
+}
+
+#filter-move {
+    cursor: move;
+}
+
+.filter-icon:hover {
+    background: color-mix(in srgb, var(--gold) 20%, transparent);
 }
 
 .filter-field {
@@ -167,5 +218,15 @@
         left: 0;
         width: auto;
         max-height: calc(100dvh - 14rem);
+    }
+
+    /* The card is as wide as the screen, so there is nowhere to move it */
+    #filter-move {
+        display: none;
+    }
+
+    .filter-top {
+        cursor: auto;
+        touch-action: auto;
     }
 }

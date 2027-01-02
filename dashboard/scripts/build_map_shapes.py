@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 import geopandas as gpd
+from shapely import box
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -15,6 +16,9 @@ from utilities import load_data  # noqa: E402
 
 SHAPES = ROOT / 'data' / 'raw' / 'naturalearth' / 'ne_50m_admin_0_countries.shp'
 OUTPUT = ROOT / 'dashboard' / 'assets' / 'countries.geojson'
+# The map cannot draw the South Pole, and the edge of Antarctica there came out as
+# diagonal cuts. The map stops at 80 degrees south, so nothing visible is lost.
+VISIBLE_WORLD = box(-180, -85, 180, 90)
 DECIMALS = 3  # about 100 m, finer than the shapes themselves
 
 # These shapes have no ISO code in the file, so they are matched by name.
@@ -44,6 +48,7 @@ if unmatched:
     raise SystemExit(f'No country in the data for: {unmatched}')
 
 shapes = shapes.dissolve('country')[['geometry']]  # one shape per country
+shapes['geometry'] = shapes.intersection(VISIBLE_WORLD)
 geojson = json.loads(shapes.to_json())
 for feature in geojson['features']:
     feature.pop('bbox', None)

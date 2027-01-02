@@ -1,8 +1,8 @@
-"""Switch between the map and the charts."""
+"""Switch between the map and the charts. The model page is a third view, opened from the charts page."""
 import dash_bootstrap_components as dbc
 from dash import html
 
-MAP, CHARTS = 'map', 'charts'
+MAP, CHARTS, MODEL = 'map', 'charts', 'model'
 
 
 def _option(value, label, icon):

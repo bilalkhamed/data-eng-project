@@ -1,15 +1,17 @@
 """Build the final project report (report.pdf at the repo root).
 
-Run from the repo root after running notebooks/06-data-visualization.ipynb,
-which saves the chart images to reports/figures/:
+Run from the repo root after running the notebooks, which save the chart
+images to reports/figures/ and the model's results to data/:
 
     pip install reportlab matplotlib
     python reports/build_report.py
 
 All numbers in the text are taken from the notebook outputs. The coverage
-and year tables are recomputed from data/enriched-data.csv, so they stay in
-sync with the data.
+and year tables, the model's metrics and the counts of old values are
+recomputed from the files in data/, so they stay in sync with the data.
 """
+import ast
+import json
 import sys
 from pathlib import Path
 
@@ -227,8 +229,8 @@ story += [
 story += [
     p('1. Introduction and data source', 'h1'),
     p('This project builds a reproducible data pipeline about the countries of the world, from a raw API '
-      'response to an analysis-ready dataset, and uses it to answer seven questions about geography, wealth, '
-      'health, happiness and internet access.'),
+      'response to an analysis-ready dataset. It uses the data to answer seven questions about geography, wealth, '
+      'health, happiness and internet access, and to predict how happy a country is.'),
     p('<b>Primary source.</b> Country data comes from the <b>REST Countries API (v5)</b> at '
       f'{code("api.restcountries.com/countries/v5")}. It requires an API key, which is read from a '
       f'{code(".env")} file (a template is in {code(".env.example")}) and never committed. The API reports '
@@ -259,12 +261,16 @@ story += [
         ['3. Profiling', '03-data-profiling.ipynb', 'flattened-data.csv', 'findings only',
          'Checks types, duplicates, missing values, ranges, referential integrity and distributions.'],
         ['4. Cleaning', '04-data-cleaning.ipynb', 'flattened-data.csv', 'cleaned-data.csv',
-         'Applies the one fix found in profiling and re-checks the rest as assertions.'],
+         'Applies one fix and one label, and re-checks the rest as assertions.'],
         ['5. Enrichment', '05-data-enrichment.ipynb', 'cleaned-data.csv + OWID', 'enriched-data.csv',
          'Adds 7 indicators (each with its year), giving 99 columns.'],
         ['6. Visualization', '06-data-visualization.ipynb', 'enriched-data.csv', 'reports/figures/*.png',
          'Answers 7 questions with charts and supporting statistics.'],
-    ], [0.12, 0.25, 0.17, 0.19, 0.27]),
+        ['7. Features', '07-feature-engineering.ipynb', 'enriched-data.csv', 'engineered-data.csv',
+         'Adds 13 new features, giving 112 columns.'],
+        ['8. Model', '08-happiness-model.ipynb', 'engineered-data.csv', 'happiness-model.json',
+         'Compares 5 models that predict the happiness score.'],
+    ], [0.125, 0.255, 0.19, 0.2, 0.23]),
     Spacer(1, 4),
     p(f'All files are read with the same options: {code("keep_default_na=False")} (otherwise Namibia\'s '
       f'ISO code {code("NA")} would become a missing value), {code("na_values=[\'\']")}, and ISO codes kept '
@@ -449,6 +455,9 @@ story += [
         '<b>One fix:</b> the 5 missing subregions are filled with "Antarctic". The notebook first asserts that '
         'every missing subregion is in the Antarctic region, so a future gap elsewhere would fail loudly '
         'instead of being mislabelled.',
+        '<b>One label:</b> the country that the source lists as Israel is named "Israel (Occupied Palestine)". '
+        'This is our choice of label, not a correction of the source. Only the display name changes; the '
+        'official name, the codes and all values stay as reported.',
         '<b>All other missing values are kept as NaN on purpose.</b> In almost every case the value is '
         'missing because the real-world thing does not exist: sovereign states have no parent country, '
         'islands have no borders, uninhabited places have no capital, currency, language or demonym, and '
@@ -537,7 +546,7 @@ FINDINGS = [
     ('Q3. Which countries start the week on Monday, Sunday or Saturday?', 'q3-week-start-map.png',
      'Figure 3. First day of the week (Natural Earth 1:110m shapes; all 176 shapes matched).',
      'Monday is the norm for 232 of 254 entities. 21 start on Sunday, forming a block across most of the '
-     'Arab world plus Israel, and the United States, Canada and Brazil in the Americas (also Nepal, '
+     'Arab world plus Israel (Occupied Palestine), and the United States, Canada and Brazil in the Americas (also Nepal, '
      'Bangladesh, Malaysia, Maldives). Iran is the only one that starts on Saturday.'),
     ('Q4. Does wealth buy a longer life?', 'q4-gdp-vs-life-expectancy.png',
      'Figure 4. Life expectancy vs GDP per capita (PPP, log), bubble size = population, n = 199.',
@@ -570,25 +579,110 @@ for i, (question, img, caption, text) in enumerate(FINDINGS):
     story.append(KeepTogether(block))
     story.append(Spacer(1, 6))
 
-# ---------------------------------------------------------------- 7. conclusion
+# ---------------------------------------------------------------- 7. features
 story += [
-    p('7. Conclusion', 'h1'),
+    p('7. Feature engineering', 'h1'),
+    p(f'{code("07-feature-engineering.ipynb")} adds <b>13 new features</b>. They are all calculated from columns '
+      'we already had, so they bring in no new source.'),
+    table([
+        ['Feature', 'What it is', 'Why we added it'],
+        [code('population_density'), 'People per km²',
+         'Population and area alone do not show how crowded a place is. The median is 86, but Macau has 22,883.'],
+        [f'{code("num_languages")}, {code("num_borders")}, {code("num_currencies")}, {code("num_timezones")}, '
+         f'{code("num_capitals")}', 'How many of each a country has',
+         'The originals are lists stored as text. As numbers, they can be compared, plotted and used in a model.'],
+        [f'{code("&lt;metric&gt;_subregion_z")}, {code("&lt;metric&gt;_subregion_rank")}',
+         'HDI, happiness and life expectancy compared with the subregion: distance from its average, and rank '
+         '(6 features)',
+         'Shows who stands out among their neighbours. Cabo Verde has a middling HDI (0.703), but the highest in '
+         'Western Africa.'],
+        [code('development_index'), 'Average z-score of HDI, life expectancy and internet use',
+         'The three rise together (r = 0.79 to 0.90), so one number can sum them up. It runs from -2.37 (South '
+         'Sudan) to 1.35 (Hong Kong).'],
+    ], [0.31, 0.29, 0.40]),
+    Spacer(1, 4),
+    p('Density and the counts exist for all 254 rows. The other features are missing wherever the original '
+      'indicator is missing. In small subregions the z-scores say little: Australia and New Zealand, for example, '
+      'are the only two with data in theirs.', 'small'),
+]
+
+# ---------------------------------------------------------------- 8. model
+model = json.loads((ROOT / 'data' / 'happiness-model.json').read_text())
+model_rows = [['Model', 'R²', 'Average error', 'RMSE']]
+for m in model['models']:
+    b = (lambda text: f'<b>{text}</b>') if m['model'] == model['winner'] else str
+    model_rows.append([b(m['model']), b(f'{m["R²"]:.3f}'), b(f'{m["average error"]:.3f}'), b(f'{m["RMSE"]:.3f}')])
+n_model = len(model['predictions'])
+
+story += [
+    p('8. Happiness model', 'h1'),
+    p(f'{code("08-happiness-model.ipynb")} predicts a country\'s happiness score (0 to 10) from seven features: '
+      'GDP per person, life expectancy, internet users, urban population, population density, number of languages '
+      'and number of borders. GDP and density are on a log scale. HDI, the development index and the happiness '
+      'subregion features are left out, because they are built from the other inputs or from the score itself.'),
+    p(f'We compared five models on the <b>{n_model} countries</b> with complete data, using <b>leave-one-out</b>: '
+      'each country is predicted by a model trained on all the others, so no model has seen the answer.'),
+    table(model_rows, [0.46, 0.18, 0.18, 0.18]),
+    Spacer(1, 4),
+    p('R² is the share of the differences between countries that the model explains. The average error and RMSE are '
+      'in points of happiness, and RMSE counts big misses more.', 'small'),
+    p('<b>The winner is linear regression with all seven features.</b> It explains about 66 % of the differences '
+      'and is off by 0.53 points on average, against 1.00 for always guessing the average. GDP alone already '
+      'explains 64 %, so the other features add only a little.'),
+    KeepTogether([
+        *figure('model-coefficients.png', 'Figure 8. Points added to the score when a feature rises by one standard '
+                'deviation.', max_height=6 * cm),
+        p('GDP per person has the greatest positive coefficient (+0.56), then internet use (+0.27) and life '
+          'expectancy (+0.16). The greatest negative ones are population density (-0.15) and number of languages '
+          '(-0.10). GDP, internet use and life expectancy rise together, so the model cannot fully separate their '
+          'effects. The coefficients show what goes together with happiness, not what causes it. The dashboard has '
+          'a page for this model, with sliders that update the predicted score live.'),
+    ]),
+]
+
+# ---------------------------------------------------------------- 9. ethics
+OLD_BEFORE = 2020  # same rule as the "Old Data" badge in the dashboard
+gini_year = df['gini_coefficient'].dropna().map(lambda text: max(int(year) for year in ast.literal_eval(text)))
+old_gini = int((gini_year < OLD_BEFORE).sum())
+old_internet = int((df['internet_users_pct_year'] < OLD_BEFORE).sum())
+old_happiness = int((df['happiness_score_year'] < OLD_BEFORE).sum())
+
+story += [
+    p('9. Data ethics: old data', 'h1'),
+    p('Our data shows one number per country, but those numbers do not all describe the same moment. For '
+      f'inequality (Gini), <b>{old_gini} of {len(gini_year)}</b> values are from before {OLD_BEFORE}, and the '
+      f'oldest, for Trinidad and Tobago, is from {gini_year.min()}. Another {old_internet} internet '
+      f'and {old_happiness} happiness values are also from before {OLD_BEFORE}. This is an ethical problem and not only a technical one, because the '
+      'gaps are not random: surveys are often missing where there is war, little funding or limited access. '
+      'Sudan\'s happiness score, for example, is from 2017, before the war that began in 2023, so showing it as '
+      'current would hide what people there are living through. Comparing it with a 2025 score from another country '
+      'is also unfair to both. We could not fix the missing surveys, so we chose to be open about them: we store '
+      'the year of every indicator, we drop values more than 10 years older than the newest one for the seven '
+      f'indicators we added, and the dashboard marks anything from before {OLD_BEFORE} with an "Old Data" badge. '
+      'The model still learns from a few old scores, so its predictions for those countries deserve extra '
+      'caution.'),
+]
+
+# ---------------------------------------------------------------- 10. conclusion
+story += [
+    p('10. Conclusion', 'h1'),
     p('The pipeline turns a nested API response into a clean, documented, enriched table of 254 entities and '
       '99 columns, with every decision either asserted in code or explained. Profiling showed that the data '
       'needed only one fix; the more important work was deciding not to invent values and recording why each '
       'gap exists. The analysis shows that income is the strongest common thread: it tracks life expectancy '
       '(r = 0.85), happiness (r = 0.81) and internet use (r = 0.86), while population density does not explain '
       'internet access at all (r = 0.14). Size and population are strongly linked, and being landlocked goes '
-      'with lower income, most clearly in Africa. All of these are correlations between countries, not proof '
-      'of cause.'),
+      'with lower income, most clearly in Africa. The 13 new features and the happiness model point the same way: '
+      'a linear model explains about 66 % of the differences in happiness, and GDP alone explains 64 %. All of '
+      'these are correlations between countries, not proof of cause.'),
 ]
 
-# ---------------------------------------------------------------- 8. AI disclosure
+# ---------------------------------------------------------------- 11. AI disclosure
 story += [
-    p('8. AI usage disclosure', 'h1'),
+    p('11. AI usage disclosure', 'h1'),
     p('All AI-assisted work in this project was done with <b>Claude</b> (Anthropic) inside a <b>Claude '
       'Project</b>. This includes help with writing and reviewing the notebook code and documentation, '
-      'exporting the charts and drafting this report. All numbers in the report come from the notebook '
+      'building the dashboard and the model, exporting the charts and drafting this report. All numbers in the report come from the notebook '
       'outputs. Conversations in a Claude Project cannot be shared through a publicly accessible link, so '
       'the transcripts are not included in the repository.'),
 ]
@@ -601,5 +695,5 @@ doc.addPageTemplates([
     PageTemplate(id='cover', frames=[frame], onPage=on_cover),
     PageTemplate(id='content', frames=[frame], onPage=on_page),
 ])
-doc.multiBuild(story)
+doc.multiBuild(story, onLaterPages=on_page)  # the bar and page number on every page after the cover
 print('Saved', OUT)

@@ -47,7 +47,7 @@
             if (theme === wanted) return;
             const firstLoad = wanted === null;
             wanted = theme;
-            const mapIsHidden = root.dataset.view === 'charts';
+            const mapIsHidden = root.dataset.view !== 'map';
             if (!firstLoad && !mapIsHidden) waitingCover ??= coverWithOldMap();
             const cover = waitingCover;
             if (cover) {

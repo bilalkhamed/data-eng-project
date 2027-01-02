@@ -1,12 +1,12 @@
-"""Draws the charts, and switches between them and the map."""
+"""Draws the charts, and switches between the map, the charts and the model."""
 from dash import ClientsideFunction, Input, Output, State, no_update
 from dash.exceptions import PreventUpdate
 
-from ..components.charts import CHARTS
+from ..components.charts import CHARTS, MODEL_CHARTS
 from ..components.charts.base import Selection
-from ..components.view_switch import CHARTS as CHARTS_VIEW
+from ..components.view_switch import CHARTS as CHARTS_VIEW, MODEL as MODEL_VIEW
 from ..data import COUNTRIES
-from ..links import shows_charts
+from ..links import view_from_url
 from ..metrics import METRICS
 from ..search import find_countries
 
@@ -41,6 +41,27 @@ def _register_chart(app, chart):
             raise PreventUpdate
         return chart.build(_selection(filtered, query, column, dark_mode, selected), *choices)
 
+    _register_hover(app, chart)
+
+
+def _register_model_chart(app, chart):
+    @app.callback(
+        Output(f'{chart.id}-title', 'children'),
+        Output(chart.id, 'figure'),
+        Output(f'{chart.id}-note', 'children'),
+        Input('view', 'value'),
+        Input('dark-mode', 'value'),
+        Input('selected-country', 'data'),
+    )
+    def draw(view, dark_mode, selected):
+        if view != MODEL_VIEW:
+            raise PreventUpdate
+        return chart.build(_selection(None, None, None, dark_mode, selected))
+
+    _register_hover(app, chart)
+
+
+def _register_hover(app, chart):
     app.clientside_callback(
         ClientsideFunction(*chart.on_hover),
         Input(chart.id, 'hoverData'),
@@ -50,6 +71,8 @@ def _register_chart(app, chart):
 def register(app):
     for chart in CHARTS:
         _register_chart(app, chart)
+    for chart in MODEL_CHARTS:
+        _register_model_chart(app, chart)
 
     @app.callback(
         Output('scatter-x', 'value'),
@@ -75,7 +98,15 @@ def register(app):
         Input('url', 'search'),
     )
     def open_link(query_string):
-        return CHARTS_VIEW if shows_charts(query_string) else no_update
+        return view_from_url(query_string) or no_update
+
+    @app.callback(
+        Output('view', 'value', allow_duplicate=True),
+        Input('model-open', 'n_clicks'),
+        prevent_initial_call=True,
+    )
+    def open_model(_clicks):
+        return MODEL_VIEW
 
     app.clientside_callback(
         ClientsideFunction(namespace='view', function_name='show'),
