@@ -1,6 +1,6 @@
 # Countries of the World: Data Engineering Project
 
-Data Engineering course project (14260). A pipeline that downloads data on 254 countries and territories from the [REST Countries API](https://restcountries.com), flattens, profiles and cleans it, enriches it with indicators from [Our World in Data](https://ourworldindata.org), and answers 7 questions with charts.
+Data Engineering course project (14260). A pipeline that downloads data on 258 countries and territories from the [REST Countries API](https://restcountries.com), flattens, profiles and cleans it, enriches it with indicators from [Our World in Data](https://ourworldindata.org), and answers 7 questions with charts.
 
 The final report is **[report.pdf](report.pdf)**.
 

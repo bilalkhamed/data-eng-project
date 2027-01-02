@@ -31,7 +31,7 @@ from reportlab.platypus.tableofcontents import TableOfContents
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(ROOT))  # utilities.py is in the repo root
-from utilities import load_data  # noqa: E402
+from utilities import load_data, without_uk_parts  # noqa: E402
 
 FIG_DIR = ROOT / 'reports' / 'figures'
 OUT = ROOT / 'report.pdf'
@@ -234,15 +234,15 @@ story += [
     p('<b>Primary source.</b> Country data comes from the <b>REST Countries API (v5)</b> at '
       f'{code("api.restcountries.com/countries/v5")}. It requires an API key, which is read from a '
       f'{code(".env")} file (a template is in {code(".env.example")}) and never committed. The API reports '
-      '<b>254</b> entities in total, so the data was downloaded in three pages of up to 100 records and saved '
-      f'as {code("data/raw/countries.json")} (254 rows, 34 nested fields).'),
+      '<b>258</b> entities in total, so the data was downloaded in three pages of up to 100 records and saved '
+      f'as {code("data/raw/countries.json")} (258 rows, 35 nested fields).'),
     p('<b>Secondary source.</b> Socio-economic indicators come from <b>Our World in Data</b> (OWID), which '
       'republishes official World Bank, UN, UNDP, ITU and World Happiness Report series under the CC BY 4.0 '
       'licence, with no API key. Map shapes come from the public-domain <b>Natural Earth</b> 1:110m '
       'countries layer.'),
-    p('The 254 rows are not all countries: they are <b>193 UN members</b>, <b>2 UN observers</b> (Palestine, '
+    p('The 258 rows are not all countries: they are <b>193 UN members</b>, <b>2 UN observers</b> (Palestine, '
       'Vatican City), <b>6 disputed or partially recognised</b> sovereign entities (Abkhazia, Kosovo, Northern '
-      'Cyprus, Somaliland, South Ossetia, Taiwan) and <b>53 dependencies and territories</b>. The report '
+      'Cyprus, Somaliland, South Ossetia, Taiwan) and <b>57 dependencies and territories</b>. The report '
       'says "countries" for short, but this mix matters for every statistic below.'),
 ]
 
@@ -254,20 +254,20 @@ story += [
     table([
         ['Step', 'Notebook', 'Input', 'Output', 'What it does'],
         ['1. Extraction', '01-data-extraction.ipynb', 'REST Countries API', 'raw/countries.json',
-         'Downloads all 254 records in 3 paginated requests.'],
+         'Downloads all 258 records in 3 paginated requests.'],
         ['2. Flattening', '02-data-flattening.ipynb', 'raw/countries.json', 'flattened-data.csv',
-         'Turns 34 nested fields into 85 flat columns (names, codes, capitals, currencies, languages, '
+         'Turns 35 nested fields into 89 flat columns (names, codes, capitals, currencies, languages, '
          'memberships, flags, ...). Empty lists and dicts become missing values.'],
         ['3. Profiling', '03-data-profiling.ipynb', 'flattened-data.csv', 'findings only',
          'Checks types, duplicates, missing values, ranges, referential integrity and distributions.'],
         ['4. Cleaning', '04-data-cleaning.ipynb', 'flattened-data.csv', 'cleaned-data.csv',
          'Applies one fix and one label, and re-checks the rest as assertions.'],
         ['5. Enrichment', '05-data-enrichment.ipynb', 'cleaned-data.csv + OWID', 'enriched-data.csv',
-         'Adds 7 indicators (each with its year), giving 99 columns.'],
+         'Adds 7 indicators (each with its year), giving 103 columns.'],
         ['6. Visualization', '06-data-visualization.ipynb', 'enriched-data.csv', 'reports/figures/*.png',
          'Answers 7 questions with charts and supporting statistics.'],
         ['7. Features', '07-feature-engineering.ipynb', 'enriched-data.csv', 'engineered-data.csv',
-         'Adds 13 new features, giving 112 columns.'],
+         'Adds 13 new features, giving 116 columns.'],
         ['8. Model', '08-happiness-model.ipynb', 'engineered-data.csv', 'happiness-model.json',
          'Compares 5 models that predict the happiness score.'],
     ], [0.125, 0.255, 0.19, 0.2, 0.23]),
@@ -286,7 +286,8 @@ dup_rows = [['Identifier', 'Non-null values', 'Duplicates']]
 for col in ['uuid', 'common_name', 'official_name', 'alpha_2', 'alpha_3', 'ccn3']:
     dup_rows.append([code(col), str(flat[col].notna().sum()), str(flat[col].dropna().duplicated().sum())])
 
-num = flat[['population', 'area_km']]
+totals = without_uk_parts(flat)  # the UK already includes its 4 constituent countries
+num = totals[['population', 'area_km']]
 desc = num.describe(percentiles=[0.05, 0.25, 0.5, 0.75, 0.95]).T
 desc['skew'] = num.skew()
 fmt = lambda v: f'{v:,.0f}' if abs(v) >= 100 else f'{v:,.2f}'
@@ -302,7 +303,7 @@ def extremes(frame, how, col):
                      else f'{n} ({v:,.0f} km²)' for n, v in zip(rows['common_name'], rows[col]))
 
 
-region = flat.groupby('region').agg(entities=('common_name', 'count'), sovereign=('sovereign', 'sum'),
+region = totals.groupby('region').agg(entities=('common_name', 'count'), sovereign=('sovereign', 'sum'),
                                     total_pop=('population', 'sum'), median_pop=('population', 'median'),
                                     total_area=('area_km', 'sum'), median_area=('area_km', 'median'))
 region = region.sort_values('entities', ascending=False)
@@ -312,7 +313,7 @@ region_rows = [['Region', 'Entities', 'Sovereign', 'Total population', 'Share', 
 for name, r in region.iterrows():
     region_rows.append([name, str(int(r['entities'])), str(int(r['sovereign'])), f'{r["total_pop"]:,.0f}',
                         f'{r["share"]:.1f}%', f'{r["median_pop"]:,.0f}', f'{r["median_area"]:,.0f}'])
-subregions = flat['subregion'].value_counts()
+subregions = totals['subregion'].value_counts()
 subregion_text = ', '.join(f'{k} {v}' for k, v in subregions.items())
 
 story += [
@@ -336,44 +337,48 @@ story += [
         [0.25, 0.12, 0.63]),
 
     p('3.2 Duplicates', 'h2'),
-    p('Every identifier is unique. ISO codes have fewer than 254 values because some entities have no code '
+    p('Every identifier is unique. ISO codes have fewer than 258 values because some entities have no code '
       '(see 3.4), not because of duplicates.'),
     table(dup_rows, [0.4, 0.3, 0.3]),
 
     p('3.3 Missing values', 'h2'),
-    p(f'<b>40 of {n_cols} columns</b> have at least one missing value. The chart groups them by size: six '
-      'columns are missing in a third or more of the rows, seven in 5-25 %, and the remaining 27 in 5 rows '
+    p(f'<b>38 of {n_cols} columns</b> have at least one missing value. The chart groups them by size: six '
+      'columns are missing in a third or more of the rows, seven in 5-25 %, and the remaining 25 in 9 rows '
       'or fewer.'),
     *figure('profiling-missing-values.png', 'Figure P1. Share of rows missing per column (only columns with '
             'gaps).', max_height=14 * cm),
     p('Almost every gap describes something true about the world rather than an error:'),
     table([
         ['Columns', 'Missing', 'Why'],
-        ['dependency_type, parent_alpha2/3', '201 / 199', 'Only the 53 dependencies have a type and a parent '
+        ['dependency_type, parent_alpha2/3', '201 / 199', 'Only the 57 dependencies have a type and a parent '
          'country. Antarctica and Western Sahara are dependencies without a parent, which explains 201 vs 199.'],
         ['alternate_names', '92', 'Optional metadata; not every entity has an alternate name.'],
-        ['borders', '86', 'Islands and island nations have no land neighbours (Australia, Japan, Bahamas).'],
-        ['gini_coefficient', '83', 'Income inequality was never surveyed for many territories and micro-states.'],
-        ['fips, gec, official_link', '57', 'Codes assigned by the US government, and official websites, do '
+        ['borders', '89', 'Islands and island nations have no land neighbours (Australia, Japan, Bahamas).'],
+        ['gini_coefficient', '87', 'Income inequality was never surveyed for many territories and micro-states.'],
+        ['fips, gec, official_link', '61 / 61 / 58', 'Codes assigned by the US government, and official websites, do '
          'not exist for every territory.'],
-        ['cioc, fifa', '48', 'Only entities with an Olympic committee or a FIFA team have these codes.'],
+        ['cioc, fifa', '52 / 48', 'Only entities with an Olympic committee or a FIFA team have these codes.'],
         ['car_signs', '17', 'Mostly territories; a few are source omissions (North Korea, South Sudan).'],
         ['government_type', '16', '15 territories or uninhabited islands governed by a parent country, and '
          'Ireland (a source omission).'],
         ['capitals, primary_capital (+ lat/lng)', '5', 'Antarctica, Bouvet Island, Heard Island, US Minor '
          'Outlying Islands and Macau have no capital city of their own.'],
         ['subregion', '5', 'All 5 are in the Antarctic region, which has no subregions.'],
-        ['ccn3, tlds', '5', 'The 4 unrecognised states, plus Kosovo, have no numeric code or domain.'],
-        ['alpha_2, alpha_3, flags, map links', '4', 'Abkhazia, Northern Cyprus, Somaliland and South Ossetia have '
-         'no ISO 3166-1 codes, so code-based fields do not exist.'],
+        ['ccn3, tlds', '9 / 5', 'The 4 unrecognised states and Kosovo have no numeric code or domain. The 4 constituent countries of the UK have '
+         'no numeric code.'],
+        ['alpha_2, alpha_3', '8', 'Abkhazia, Northern Cyprus, Somaliland, South Ossetia and the 4 constituent countries of the UK have no '
+         'ISO 3166-1 codes of their own.'],
+        ['flag emoji (3 columns), map links', '5 / 4', 'Not available for the 4 unrecognised states. Northern Ireland has no '
+         'flag emoji either.'],
+        ['flag_adopted', '9', 'The source gives no adoption date for these flags.'],
         ['currencies (4 columns)', '3', 'Uninhabited: Antarctica, Bouvet Island, Heard Island.'],
         ['languages, native_names, demonym', '1', 'No native population (Antarctica; Bouvet Island for demonym).'],
     ], [0.3, 0.12, 0.58]),
 
     p('3.4 Entities without ISO codes', 'h2'),
-    p(f'ISO status is "official" for 249 rows. Four partially recognised states are "unassigned" and have no '
-      'alpha-2, alpha-3 or ccn3 code and no flag emoji: Abkhazia, Northern Cyprus, Somaliland and South '
-      'Ossetia. Kosovo is "user_assigned" with the codes XK / UNK and no ccn3. This matters for joins: these '
+    p(f'ISO status is "official" for 249 rows. Eight rows are "unassigned" and have no '
+      'alpha-2, alpha-3 or ccn3 code: the partially recognised Abkhazia, Northern Cyprus, Somaliland and South '
+      'Ossetia, and the 4 constituent countries of the UK. Kosovo is "user_assigned" with the codes XK / UNK and no ccn3. This matters for joins: these '
       'rows cannot be matched to other datasets by ISO code, which is why enrichment maps two of them by hand.'),
 
     p('3.5 Entity taxonomy', 'h2'),
@@ -383,9 +388,9 @@ story += [
         ['UN observers', '2', 'Palestine, Vatican City'],
         ['Disputed / partially recognised', '6', 'Abkhazia, Kosovo, Northern Cyprus, Somaliland, South Ossetia, '
          'Taiwan'],
-        ['Dependencies and territories', '53', 'Not sovereign; 14 dependency types, most often overseas '
-         'territory (15), unincorporated territory (6) and overseas collectivity (6)'],
-        ['Total', '254', '201 sovereign + 53 non-sovereign'],
+        ['Dependencies and territories', '57', 'Not sovereign; 14 dependency types, most often overseas '
+         'territory (15) and constituent country (7, including the 4 of the UK)'],
+        ['Total', '258', '201 sovereign + 57 non-sovereign'],
     ], [0.32, 0.1, 0.58]),
 
     p('3.6 Validity and consistency checks', 'h2'),
@@ -403,6 +408,10 @@ story += [
     p('3.7 Distributions, skew and outliers', 'h2'),
     p('Population and area are the two main numeric columns. Both are extremely right-skewed: a few very '
       'large countries pull the mean far above the median.'),
+    p('<b>The constituent countries of the UK.</b> Since 2 January 2027 the API also lists England, Scotland, Wales and Northern '
+      'Ireland next to the United Kingdom, which already includes them. They stay in the data, so they can be looked up '
+      'in the dashboard, but the statistics and charts from here on use the other <b>254 rows</b>, so that the UK is not '
+      'counted twice.'),
     table(stats_rows, [0.13, 0.05, 0.07, 0.09, 0.1, 0.11, 0.11, 0.13, 0.14, 0.07]),
     Spacer(1, 6),
     *figure('profiling-distributions.png', 'Figure P2. Population and area on a log10 scale, with mean and '
@@ -410,10 +419,10 @@ story += [
     p('On a log scale both look close to a bell shape, so all later analysis uses log scales and medians '
       'rather than raw means. The extremes are real values, not errors, so no outliers were removed:'),
     bullets([
-        f'<b>Most populous:</b> {extremes(flat, "nlargest", "population")}.',
-        f'<b>Least populous:</b> {extremes(flat, "nsmallest", "population")}.',
-        f'<b>Largest area:</b> {extremes(flat, "nlargest", "area_km")}.',
-        f'<b>Smallest area:</b> {extremes(flat, "nsmallest", "area_km")}.',
+        f'<b>Most populous:</b> {extremes(totals, "nlargest", "population")}.',
+        f'<b>Least populous:</b> {extremes(totals, "nsmallest", "population")}.',
+        f'<b>Largest area:</b> {extremes(totals, "nlargest", "area_km")}.',
+        f'<b>Smallest area:</b> {extremes(totals, "nsmallest", "area_km")}.',
     ]),
 
     p('3.8 Regions and subregions', 'h2'),
@@ -433,7 +442,7 @@ story += [
 
     p('3.10 International memberships', 'h2'),
     *figure('profiling-memberships.png', 'Figure P5. Number of entities in each organisation.',
-            max_height=7 * cm),
+            max_height=6.3 * cm),
     p('The flags follow how the source counts territories. The EU flag is set for 32 rows: the 27 member states '
       'plus 5 French overseas departments that are legally part of the EU (French Guiana, Guadeloupe, '
       'Martinique, Mayotte, Réunion). Schengen has 34 rows, including the non-EU members Iceland, '
@@ -465,14 +474,14 @@ story += [
         '<b>Source omissions are not patched either</b> (Ireland\'s government type, the car signs of North '
         'Korea and South Sudan). Filling them from other websites was tried and then reverted, because it '
         'mixed sources and added values that are not in the dataset. NaN correctly means "unknown".',
-        '<b>Checks as assertions.</b> Shape stays 254 x 85, identifiers stay unique, ranges stay valid, all '
-        'border codes still resolve, and the region set is unchanged. After cleaning, 39 columns still have '
+        '<b>Checks as assertions.</b> Shape stays 258 x 89, identifiers stay unique, ranges stay valid, all '
+        'border codes still resolve, and the region set is unchanged. After cleaning, 37 columns still have '
         'documented, intentional gaps.',
     ]),
 ]
 
 # ---------------------------------------------------------------- 5. enrichment
-coverage_rows = [['Indicator (column)', 'Original source', 'All 254', f'Sovereign ({n_sov})',
+coverage_rows = [['Indicator (column)', 'Original source', 'All 258', f'Sovereign ({n_sov})',
                   f'Terr. ({n_terr})', 'Years']]
 SOURCES = {
     'gdp_ppp': 'World Bank WDI (GDP, PPP, const. 2021 int-$)',
@@ -516,7 +525,7 @@ story += [
     KeepTogether([p('Coverage of each new indicator', 'question'),
                   table(coverage_rows, [0.25, 0.27, 0.13, 0.13, 0.11, 0.11])]),
     Spacer(1, 4),
-    p('Gaps are kept as NaN and are not random: they are concentrated in territories (13 of 53 have no '
+    p('Gaps are kept as NaN and are not random: they are concentrated in territories (17 of 57 have no '
       'indicator at all), uninhabited places, partially recognised states, small island states and countries '
       'in conflict or isolation (for example GDP is missing for Cuba, Eritrea, North Korea, South Sudan, '
       'Venezuela and Yemen). Values older than 2020 remain for 20 internet and 10 happiness entries, and their '
@@ -587,7 +596,7 @@ story += [
     table([
         ['Feature', 'What it is', 'Why we added it'],
         [code('population_density'), 'People per km²',
-         'Population and area alone do not show how crowded a place is. The median is 86, but Macau has 22,883.'],
+         'Population and area alone do not show how crowded a place is. The median is 87, but Macau has 22,933.'],
         [f'{code("num_languages")}, {code("num_borders")}, {code("num_currencies")}, {code("num_timezones")}, '
          f'{code("num_capitals")}', 'How many of each a country has',
          'The originals are lists stored as text. As numbers, they can be compared, plotted and used in a model.'],
@@ -601,7 +610,7 @@ story += [
          'Sudan) to 1.35 (Hong Kong).'],
     ], [0.31, 0.29, 0.40]),
     Spacer(1, 4),
-    p('Density and the counts exist for all 254 rows. The other features are missing wherever the original '
+    p('Density and the counts exist for all 258 rows. The other features are missing wherever the original '
       'indicator is missing. In small subregions the z-scores say little: Australia and New Zealand, for example, '
       'are the only two with data in theirs.', 'small'),
 ]
@@ -666,8 +675,8 @@ story += [
 # ---------------------------------------------------------------- 10. conclusion
 story += [
     p('10. Conclusion', 'h1'),
-    p('The pipeline turns a nested API response into a clean, documented, enriched table of 254 entities and '
-      '99 columns, with every decision either asserted in code or explained. Profiling showed that the data '
+    p('The pipeline turns a nested API response into a clean, documented, enriched table of 258 entities and '
+      '103 columns, with every decision either asserted in code or explained. Profiling showed that the data '
       'needed only one fix; the more important work was deciding not to invent values and recording why each '
       'gap exists. The analysis shows that income is the strongest common thread: it tracks life expectancy '
       '(r = 0.85), happiness (r = 0.81) and internet use (r = 0.86), while population density does not explain '
@@ -680,7 +689,7 @@ story += [
 # ---------------------------------------------------------------- 11. AI disclosure
 story += [
     p('11. AI usage disclosure', 'h1'),
-    p('All AI-assisted work in this project was done with <b>Claude</b> (Anthropic) inside a <b>Claude '
+    p('All AI-assisted work in this project was done with <b>Claude</b> inside a <b>Claude '
       'Project</b>. This includes help with writing and reviewing the notebook code and documentation, '
       'building the dashboard and the model, exporting the charts and drafting this report. All numbers in the report come from the notebook '
       'outputs. Conversations in a Claude Project cannot be shared through a publicly accessible link, so '

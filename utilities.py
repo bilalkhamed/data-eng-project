@@ -14,3 +14,12 @@ def load_data(data_source):
         dtype={'alpha_2': 'string', 'alpha_3': 'string', 'ccn3': 'string'},  # keep leading zeros in ccn3
         index_col=0,            # the first column is the saved index
     )
+
+
+# The API lists these next to the United Kingdom, which already includes them.
+UK_PARTS = ['England', 'Scotland', 'Wales', 'Northern Ireland']
+
+
+def without_uk_parts(df):
+    """Leave out the 4 constituent countries of the UK, so that totals and charts do not count the UK twice."""
+    return df[~df['common_name'].isin(UK_PARTS)]
