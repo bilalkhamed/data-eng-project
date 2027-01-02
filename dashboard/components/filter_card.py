@@ -1,4 +1,4 @@
-"""Filters button and the card it opens. assets/filters.js opens and closes it."""
+"""Filters button and the card it opens. assets/filters.js opens, closes and moves it."""
 import dash_bootstrap_components as dbc
 from dash import dcc, html
 
@@ -19,6 +19,25 @@ def _dropdown(component_id, options, placeholder):
     return dcc.Dropdown(id=component_id, options=options, value=[], multi=True, placeholder=placeholder, className='filter-dropdown')
 
 
+def _icon_button(component_id, icon, label):
+    return html.Button(
+        html.Span(className=f'control-icon {icon}'), id=component_id, title=label, type='button',
+        className='filter-icon', **{'aria-label': label},
+    )
+
+
+def _top():
+    return html.Div(
+        [
+            html.Span('Filters', className='filter-heading'),
+            _icon_button('filter-move', 'icon-move', 'Move the filters: drag, or use the arrow keys'),
+            _icon_button('filter-close', 'icon-close', 'Close the filters'),
+        ],
+        id='filter-top',
+        className='filter-top',
+    )
+
+
 def _field(title, *children, hint=None):
     return html.Div(
         [html.Div([title, html.Span(hint, className='filter-hint') if hint else None], className='filter-title'), *children],
@@ -37,6 +56,7 @@ def filters():
             ),
             html.Div(
                 [
+                    _top(),
                     _field('Region', _chips('filter-region', regions)),
                     _field('Subregion', _dropdown('filter-subregion', subregions_of([]), 'Any subregion')),
                     _field('Official languages', _dropdown('filter-language', LANGUAGES, 'Any language'), hint='any of these'),
