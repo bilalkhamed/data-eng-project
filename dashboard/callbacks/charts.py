@@ -2,6 +2,8 @@
 from dash import ClientsideFunction, Input, Output, State, no_update
 from dash.exceptions import PreventUpdate
 
+from utilities import without_uk_parts
+
 from ..components.charts import CHARTS, MODEL_CHARTS
 from ..components.charts.base import Selection
 from ..components.view_switch import CHARTS as CHARTS_VIEW, MODEL as MODEL_VIEW
@@ -15,7 +17,7 @@ FIRST_METRIC = 'hdi'  # used while the map is not colored by a metric
 
 def _selection(filtered, query, column, dark_mode, selected):
     return Selection(
-        countries=COUNTRIES if filtered is None else COUNTRIES[COUNTRIES['common_name'].isin(filtered)],
+        countries=without_uk_parts(COUNTRIES if filtered is None else COUNTRIES[COUNTRIES['common_name'].isin(filtered)]),
         metric=column if column in METRICS else FIRST_METRIC,
         theme='dark' if dark_mode else 'light',
         matches=frozenset(find_countries(query)) if (query or '').strip() else None,

@@ -15,7 +15,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(ROOT))  # utilities.py is in the repo root
-from utilities import load_data  # noqa: E402
+from utilities import load_data, without_uk_parts  # noqa: E402
 
 FIG_DIR = ROOT / 'reports' / 'figures'
 FIG_DIR.mkdir(parents=True, exist_ok=True)
@@ -53,11 +53,14 @@ ax.barh(missing.index, missing.values, color=bar_colors, height=0.75)
 for y, v in enumerate(missing.values):
     ax.text(v + 0.8, y, f'{v:.1f}%  ({round(v * len(df) / 100)})', va='center', fontsize=7.5, color=TEXT)
 ax.set_xlim(0, 95)
-ax.set_xlabel('% of the 254 rows that are missing (count in brackets)')
+ax.set_xlabel('% of the 258 rows that are missing (count in brackets)')
 ax.set_title(f'Missing values: {len(missing)} of {df.shape[1]} columns have gaps')
 ax.tick_params(axis='y', labelsize=8)
 ax.grid(axis='y', visible=False)
 save(fig, 'profiling-missing-values')
+
+# the UK already includes its 4 parts, so the other charts leave them out
+df = without_uk_parts(df)
 
 # 2. log histograms of population and area
 fig, axes = plt.subplots(1, 2, figsize=(11, 4))
