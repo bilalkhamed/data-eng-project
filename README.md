@@ -28,7 +28,7 @@ report.pdf          final report
 | 5 | `05-data-enrichment.ipynb` | `cleaned-data.csv` + OWID | `data/enriched-data.csv` |
 | 6 | `06-data-visualization.ipynb` | `enriched-data.csv` | `reports/figures/q*.png` |
 | 7 | `07-feature-engineering.ipynb` | `enriched-data.csv` | `data/engineered-data.csv` |
-| 8 | `08-happiness-model.ipynb` | `engineered-data.csv` | model comparison and coefficients |
+| 8 | `08-happiness-model.ipynb` | `engineered-data.csv` | `data/happiness-model.json` |
 
 ## How to run
 
