@@ -21,5 +21,5 @@ UK_PARTS = ['England', 'Scotland', 'Wales', 'Northern Ireland']
 
 
 def without_uk_parts(df):
-    """Leave out the 4 parts of the UK, so that totals and charts do not count the UK twice."""
+    """Leave out the 4 constituent countries of the UK, so that totals and charts do not count the UK twice."""
     return df[~df['common_name'].isin(UK_PARTS)]

@@ -59,7 +59,7 @@ ax.tick_params(axis='y', labelsize=8)
 ax.grid(axis='y', visible=False)
 save(fig, 'profiling-missing-values')
 
-# the UK already includes its 4 parts, so the other charts leave them out
+# the UK already includes its 4 constituent countries, so the other charts leave them out
 df = without_uk_parts(df)
 
 # 2. log histograms of population and area

@@ -286,7 +286,7 @@ dup_rows = [['Identifier', 'Non-null values', 'Duplicates']]
 for col in ['uuid', 'common_name', 'official_name', 'alpha_2', 'alpha_3', 'ccn3']:
     dup_rows.append([code(col), str(flat[col].notna().sum()), str(flat[col].dropna().duplicated().sum())])
 
-totals = without_uk_parts(flat)  # the UK already includes its 4 parts
+totals = without_uk_parts(flat)  # the UK already includes its 4 constituent countries
 num = totals[['population', 'area_km']]
 desc = num.describe(percentiles=[0.05, 0.25, 0.5, 0.75, 0.95]).T
 desc['skew'] = num.skew()
@@ -364,9 +364,9 @@ story += [
         ['capitals, primary_capital (+ lat/lng)', '5', 'Antarctica, Bouvet Island, Heard Island, US Minor '
          'Outlying Islands and Macau have no capital city of their own.'],
         ['subregion', '5', 'All 5 are in the Antarctic region, which has no subregions.'],
-        ['ccn3, tlds', '9 / 5', 'The 4 unrecognised states and Kosovo have no numeric code or domain. The 4 parts of the UK have '
+        ['ccn3, tlds', '9 / 5', 'The 4 unrecognised states and Kosovo have no numeric code or domain. The 4 constituent countries of the UK have '
          'no numeric code.'],
-        ['alpha_2, alpha_3', '8', 'Abkhazia, Northern Cyprus, Somaliland, South Ossetia and the 4 parts of the UK have no '
+        ['alpha_2, alpha_3', '8', 'Abkhazia, Northern Cyprus, Somaliland, South Ossetia and the 4 constituent countries of the UK have no '
          'ISO 3166-1 codes of their own.'],
         ['flag emoji (3 columns), map links', '5 / 4', 'Not available for the 4 unrecognised states. Northern Ireland has no '
          'flag emoji either.'],
@@ -378,7 +378,7 @@ story += [
     p('3.4 Entities without ISO codes', 'h2'),
     p(f'ISO status is "official" for 249 rows. Eight rows are "unassigned" and have no '
       'alpha-2, alpha-3 or ccn3 code: the partially recognised Abkhazia, Northern Cyprus, Somaliland and South '
-      'Ossetia, and the 4 parts of the UK. Kosovo is "user_assigned" with the codes XK / UNK and no ccn3. This matters for joins: these '
+      'Ossetia, and the 4 constituent countries of the UK. Kosovo is "user_assigned" with the codes XK / UNK and no ccn3. This matters for joins: these '
       'rows cannot be matched to other datasets by ISO code, which is why enrichment maps two of them by hand.'),
 
     p('3.5 Entity taxonomy', 'h2'),
@@ -389,7 +389,7 @@ story += [
         ['Disputed / partially recognised', '6', 'Abkhazia, Kosovo, Northern Cyprus, Somaliland, South Ossetia, '
          'Taiwan'],
         ['Dependencies and territories', '57', 'Not sovereign; 14 dependency types, most often overseas '
-         'territory (15) and constituent country (7, including the 4 parts of the UK)'],
+         'territory (15) and constituent country (7, including the 4 of the UK)'],
         ['Total', '258', '201 sovereign + 57 non-sovereign'],
     ], [0.32, 0.1, 0.58]),
 
@@ -408,7 +408,7 @@ story += [
     p('3.7 Distributions, skew and outliers', 'h2'),
     p('Population and area are the two main numeric columns. Both are extremely right-skewed: a few very '
       'large countries pull the mean far above the median.'),
-    p('<b>The parts of the UK.</b> Since 2 January 2027 the API also lists England, Scotland, Wales and Northern '
+    p('<b>The constituent countries of the UK.</b> Since 2 January 2027 the API also lists England, Scotland, Wales and Northern '
       'Ireland next to the United Kingdom, which already includes them. They stay in the data, so they can be looked up '
       'in the dashboard, but the statistics and charts from here on use the other <b>254 rows</b>, so that the UK is not '
       'counted twice.'),
@@ -689,7 +689,7 @@ story += [
 # ---------------------------------------------------------------- 11. AI disclosure
 story += [
     p('11. AI usage disclosure', 'h1'),
-    p('All AI-assisted work in this project was done with <b>Claude</b> (Anthropic) inside a <b>Claude '
+    p('All AI-assisted work in this project was done with <b>Claude</b> inside a <b>Claude '
       'Project</b>. This includes help with writing and reviewing the notebook code and documentation, '
       'building the dashboard and the model, exporting the charts and drafting this report. All numbers in the report come from the notebook '
       'outputs. Conversations in a Claude Project cannot be shared through a publicly accessible link, so '
