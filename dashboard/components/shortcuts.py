@@ -3,7 +3,7 @@ from dash import html
 from flask import has_request_context, request
 
 
-def modifier_key():
+def _modifier_key():
     """Cmd on Apple computers and Ctrl on the others. The browser says which one it runs on."""
     browser = request.headers.get('User-Agent', '') if has_request_context() else ''
     return 'Cmd' if 'Mac' in browser else 'Ctrl'
@@ -32,7 +32,7 @@ def _keys(choices):
 
 
 def shortcuts_help():
-    modifier = modifier_key()
+    modifier = _modifier_key()
     return html.Dialog(
         html.Div(
             [

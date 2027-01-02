@@ -2,7 +2,6 @@
 
 /* Touch screens have no keyboard */
 @media (hover: none) {
-    .search-bar .search-hint,
     .map-controls .control-help {
         display: none;
     }
@@ -70,7 +69,7 @@
     margin: 0;
 }
 
-:is(.shortcut, .search-hint) kbd {
+.shortcut kbd {
     min-width: 1.7rem;
     padding: 0.2rem 0.45rem;
     background: color-mix(in srgb, var(--gold) 12%, transparent);
